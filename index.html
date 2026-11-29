@@ -82,7 +82,7 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:0 0 auto;padding:10px 12px}
 .dbar{position:relative;width:150px;height:12px;margin-left:auto}.dbar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
 .dbar i{position:absolute;top:0;bottom:0;border-radius:2px}.dbar i.p{left:50%;background:var(--sky)}.dbar i.n{right:50%;background:var(--pink)}
-.pos{color:var(--sky)}.mwg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.mwg label{color:var(--ink)!important;font-size:14px!important}.mwg input{width:100%;text-align:right}@media(max-width:600px){.mwg{grid-template-columns:repeat(3,minmax(0,1fr))}}#smode button,#mlb button,#mwin button{flex:1 0 auto}#fper button,#fby button,#swin button,#slb button,#slog button{flex:1 0 auto}tr.sel td{background:#123a66}
+.pos{color:var(--sky)}.msel{position:relative}.msel summary{list-style:none;cursor:pointer;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msel summary::after{content:' ▾';color:var(--mute)}.msel>div{position:absolute;z-index:5;left:0;right:0;min-width:260px;max-height:340px;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:4px;box-shadow:0 8px 24px #0008}.mwg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.mwg label{color:var(--ink)!important;font-size:14px!important}.mwg input{width:100%;text-align:right}@media(max-width:600px){.mwg{grid-template-columns:repeat(3,minmax(0,1fr))}}#smode button,#mlb button,#mwin button{flex:1 0 auto}#fper button,#fby button,#swin button,#slb button,#slog button{flex:1 0 auto}tr.sel td{background:#123a66}
 .btn[aria-pressed=true]{background:var(--sky);color:var(--bg)}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ctrl{gap:12px}.ctrl label{flex:1 1 140px}.ctrl label:has(.seg){flex:1 1 100%}.seg button{padding:0 8px;font-size:14px}input[type=number]{width:100%}#q{width:100%}td.f{min-width:150px}}
@@ -182,7 +182,7 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
   <div id="smodel" hidden>
   <p class="sub" style="margin-top:14px">Her varlık sınıfından, son 3 ya da 6 ayda en çok kazandıran <b>1 fon</b> seçilir: "bu ay bu fonlar". Her ay yeniden bakılır; bir sınıfın birincisi değiştiyse portföy o ayın fonlarıyla ve aşağıdaki oranlarla yeniden kurulur (1 değişiklik). Hiçbiri değişmediyse dokunulmaz. Sonuç al-tut ve diğer yatırımlarla karşılaştırılır.</p>
   <div class="ctrl">
-    <label>Şirket<select id="mco"></select></label>
+    <label style="flex:1 1 260px">Şirketler<details class="msel" id="mcod"><summary id="mcos">Tümü</summary><div id="mco"></div></details></label>
     <label>OKS<select id="moks"><option value="no">OKS hariç</option><option value="all">Tümü</option><option value="only">Sadece OKS</option></select></label>
     <label>Bakış süresi<div class="seg" id="mlb"><button data-v="3">Son 3 ay</button><button data-v="6">Son 6 ay</button></div></label>
     <label style="flex:1 1 100%">Oranlar (%) — bir sınıfı çıkarmak için 0 yaz<div class="mwg" id="mw"></div></label>
@@ -225,7 +225,7 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
   </div>
   </div>
   <details class="notes"><summary>Yöntem ve sınırlar</summary>
-    <p><b>Aylık model portföy:</b> Sınıflar: Yabancı hisse (adı yabancı/teknoloji temalı ya da portföyünün en az %50'si yabancı hisse olan fonlar), Yerli hisse (hisse senedi ve endeks fonları), Eurobond (dış borçlanma araçları fonları), Altın, Emtia (emtia, gümüş ve kıymetli madenler fonları), Likit (para piyasası fonları). Her ay her sınıfta son 3/6 ayın getirisine göre birinci fon seçilir; karar günü kapanış fiyatlarıyla verilir, değişiklik bir iş günü sonraki fiyattan yapılır. Bir sınıfta son 3/6 aylık geçmişi olan fon henüz yoksa o sınıfın payı sınıftaki mevcut fonlara eşit bölünür; sınıfta hiç fon yoksa payı diğer sınıflara orantılı dağıtılır (ör. emtia fonları 2022'den önce yok). Model al-tut: dönem başında her sınıfın payı o sınıftaki tüm fonlara eşit bölünür, sonra hiç dokunulmaz. Diğer yatırımlar Ne kadar olurdu? sekmesiyle aynı veridir (TL bazında; S&amp;P 500 ve Nasdaq 100 temettü dahil ETF, para piyasası 13 fonun ortalaması). Gerçekte değişiklik yalnızca kendi şirketinin fonları arasında yapılabilir; Şirket filtresinde kendi şirketini seç.</p>
+    <p><b>Aylık model portföy:</b> Sınıflar: Yabancı hisse (adı yabancı/teknoloji temalı ya da portföyünün en az %50'si yabancı hisse olan fonlar), Yerli hisse (hisse senedi ve endeks fonları), Eurobond (dış borçlanma araçları fonları), Altın, Emtia (emtia, gümüş ve kıymetli madenler fonları), Likit (para piyasası fonları). Her ay her sınıfta son 3/6 ayın getirisine göre birinci fon seçilir; karar günü kapanış fiyatlarıyla verilir, değişiklik bir iş günü sonraki fiyattan yapılır. Bir sınıfta son 3/6 aylık geçmişi olan fon henüz yoksa o sınıfın payı sınıftaki mevcut fonlara eşit bölünür; sınıfta hiç fon yoksa payı diğer sınıflara orantılı dağıtılır (ör. emtia fonları 2022'den önce yok). Model al-tut: dönem başında her sınıfın payı o sınıftaki tüm fonlara eşit bölünür, sonra hiç dokunulmaz. Diğer yatırımlar Ne kadar olurdu? sekmesiyle aynı veridir (TL bazında; S&amp;P 500 ve Nasdaq 100 temettü dahil ETF, para piyasası 13 fonun ortalaması). Gerçekte değişiklik yalnızca kendi şirketinin fonları arasında yapılabilir; Şirketler listesinde kendi şirketini seç; birden fazla şirket işaretlenebilir.</p>
     <p><b>Al-tut:</b> Dönem başında fiyatı olan tüm fonlara eşit para konur, sonra hiç değiştirilmez.</p>
     <p><b>Yıllık dengeleme:</b> Aynı başlangıç; her 12 ayda bir o gün yaşayan tüm fonlara yeniden eşit dağıtılır (sonradan açılan fonlar da katılır). Yılda 1 değişiklik.</p>
     <p><b>Kazananı takip:</b> Her ay, son 3 ya da 6 ayda en çok getiri sağlayan 1–3 fon eşit ağırlıkla tutulur. Seçilen fonlar aynı kaldıysa hiçbir şey yapılmaz (değişiklik sayılmaz). <b>Düşeni alma</b> aynı kural, ama en az getiri sağlayan fonlarla.</p>
@@ -797,14 +797,15 @@ function mClass(f){const n=up(f.name),g=f.g||{};
   if(/EMTİA|GÜMÜŞ|KIYMETLİ MADEN/.test(n))return'emt';
   if(f.cat==='Para Piyasası')return'lik';
   return null}
-const MM={mode:store.get('smode','model'),co:store.get('mco','all'),oks:'no',lb:+store.get('mlb','6'),win:+store.get('mwin','3'),
+const MM={mode:store.get('smode','model'),co:(()=>{try{const a=JSON.parse(store.get('mco2','[]'));return Array.isArray(a)?a:[]}catch(e){return[]}})(),oks:'no',lb:+store.get('mlb','6'),win:+store.get('mwin','3'),
   w:(()=>{try{return JSON.parse(store.get('mw','null'))||null}catch(e){return null}})()||{yab:20,yer:20,eur:15,alt:15,emt:10,lik:20},run:0,timer:null,res:null};
 const MK={model:'Model portföy (aylık kazanan)',hold:'Model al-tut',gold:'Gram altın',usd:'Dolar',dep:'Para piyasası',spx:'S&P 500',ndx:'Nasdaq 100'};
 const MCOL={model:'#ffffff',hold:'#ff9f68',gold:'#ffd166',usd:'#7bd389',dep:'#a9c1da',spx:'#8fd3ff',ndx:'#c3a6ff'};
 function mFill(){
-  const cos={};D.funds.forEach(f=>{if(mClass(f)){const k=coKey(f.co);if(!cos[k])cos[k]=short(f.co)||f.co}});
-  const ks=Object.keys(cos).sort((a,b)=>a.localeCompare(b,'tr'));if(MM.co!=='all'&&!cos[MM.co])MM.co='all';
-  $('mco').innerHTML='<option value="all">Tümü (tüm şirketler)</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(cos[k])}</option>`).join('');$('mco').value=MM.co;$('moks').value=MM.oks;
+  const cos={};D.funds.forEach(f=>{if(mClass(f)){const k=coKey(f.co);if(!cos[k])cos[k]=k.startsWith('ALLIANZ ')?k:(short(f.co)||f.co)}});
+  const ks=Object.keys(cos).sort((a,b)=>a.localeCompare(b,'tr'));MM.co=MM.co.filter(k=>cos[k]);
+  $('mco').innerHTML=`<label class="chk"><input type="checkbox" data-all="1"${MM.co.length?'':' checked'}> Tümü</label>`+ks.map(k=>`<label class="chk"><input type="checkbox" value="${esc(k)}"${MM.co.includes(k)?' checked':''}> ${esc(cos[k])}</label>`).join('');
+  $('mcos').textContent=MM.co.length?MM.co.map(k=>cos[k]).join(', '):'Tümü (tüm şirketler)';$('moks').value=MM.oks;
   if(!$('mw').children.length)$('mw').innerHTML=MC.map(([k,n])=>`<label>${n}<input type="number" min="0" max="100" step="5" inputmode="decimal" data-k="${k}" value="${MM.w[k]??0}"></label>`).join('');
   for(const[g,k]of[['mlb','lb'],['mwin','win']])for(const b of $(g).children)b.setAttribute('aria-pressed',+b.dataset.v===MM[k]);
   for(const b of $('smode').children)b.setAttribute('aria-pressed',b.dataset.v===MM.mode)}
@@ -842,7 +843,7 @@ function mGrid(CL,hs,codes,S,end){
   return{g,P,hs,codes,last:hs.map(h=>h.d[h.d.length-1])}}
 async function mRun(){
   mFill();const run=++MM.run;
-  const U=D.funds.filter(f=>mClass(f)&&(MM.co==='all'||coKey(f.co)===MM.co)&&(MM.oks==='all'||(MM.oks==='only'?f.oks:!f.oks)));
+  const U=D.funds.filter(f=>mClass(f)&&(!MM.co.length||MM.co.includes(coKey(f.co)))&&(MM.oks==='all'||(MM.oks==='only'?f.oks:!f.oks)));
   const CL=MC.map(([k,n])=>({k,n,w:+MM.w[k]||0,ix:[]}));U.forEach((f,i)=>{const c=CL.find(c=>c.k===mClass(f));c.ix.push(i)});
   const act=CL.filter(c=>c.w>0&&c.ix.length);
   const miss=CL.filter(c=>c.w>0&&!c.ix.length).map(c=>c.n);
@@ -897,7 +898,7 @@ function mDet(){
 function sTab(){mFill();$('smodel').hidden=MM.mode!=='model';$('scatwrap').hidden=MM.mode==='model';if(MM.mode==='model')mRun();else sRun()}
 function mSched(){clearTimeout(MM.timer);MM.timer=setTimeout(mRun,250)}
 $('smode').onclick=e=>{const b=e.target.closest('button');if(!b)return;MM.mode=b.dataset.v;store.set('smode',MM.mode);sTab()};
-$('mco').onchange=e=>{MM.co=e.target.value;store.set('mco',MM.co);mSched()};
+$('mco').addEventListener('change',e=>{const t=e.target;if(t.dataset.all)MM.co=[];else MM.co=[...$('mco').querySelectorAll('input[value]:checked')].map(x=>x.value);store.set('mco2',JSON.stringify(MM.co));mSched()});
 $('moks').onchange=e=>{MM.oks=e.target.value;mSched()};
 $('mlb').onclick=e=>{const b=e.target.closest('button');if(!b)return;MM.lb=+b.dataset.v;store.set('mlb',MM.lb);mSched()};
 $('mwin').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;MM.win=+b.dataset.v;store.set('mwin',MM.win);mDet()};
