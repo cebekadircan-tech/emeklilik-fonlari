@@ -1,8 +1,8 @@
 """'Ne kadar olurdu?' sekmesi için piyasa verisi: market.json
 
 - Dolar/TL, gram altın, S&P 500 (SPY, temettü dahil), Nasdaq 100 (QQQ, temettü dahil): Yahoo Finance
-- TÜFE ve TL mevduat faizi: TCMB EVDS (EVDS_KEY gizli anahtarı varsa)
-- Mevduat yedeği (anahtar yoksa): TL para piyasası emeklilik fonlarının eşit ağırlıklı endeksi
+- TÜFE: TCMB EVDS (EVDS_KEY gizli anahtarı varsa)
+- Para piyasası: TL para piyasası emeklilik fonlarının eşit ağırlıklı endeksi
 - Devlet katkısı fonları: DK emeklilik fonlarının eşit ağırlıklı endeksi
 Hata olursa eski market.json korunur (ilgili seri eski hâliyle kalır).
 """
@@ -186,28 +186,13 @@ def main():
         out["cpi"] = [[evds_date(d).strftime("%Y-%m"), v] for d, v in cpi[1]]
         out["src"]["cpi"] = f"TCMB EVDS {cpi[0]} (TÜFE)"
 
-    # Mevduat: EVDS TL mevduat faizi (ağırlıklı ortalama, yıllık %) → günlük faiz endeksi
-    dep = evds(["TP.TRY.MT02", "TP.TRY.MT03", "TP.TRY.MT06"])
-    if dep:
-        rates = sorted((evds_date(d), v) for d, v in dep[1])
-        d, end, v, j, idx = rates[0][0], date.today(), 100.0, 0, []
-        while d <= end:
-            while j + 1 < len(rates) and rates[j + 1][0] <= d:
-                j += 1
-            v *= 1 + rates[j][1] / 100 / 365
-            if d.weekday() < 5:
-                idx.append([d.isoformat(), round(v, 6)])
-            d += timedelta(days=1)
-        out["dep"] = idx
-        out["src"]["dep"] = f"TCMB EVDS {dep[0]} TL mevduat faizi (brüt, vade sonunda yenilenmiş)"
-    else:
-        names = emk_names()
-        pp = [c for c, n in names.items() if "PARA PIYASASI" in n.translate(TR).upper()
-              and os.path.exists(os.path.join(HIST, f"{c}.csv"))]
-        if pp:
-            out["dep"] = eq_index(pp)
-            out["src"]["dep"] = f"Yaklaşık: {len(pp)} TL para piyasası emeklilik fonunun ortalaması (EVDS anahtarı yok)"
-            out["depProxy"] = True
+    # Mevduat yerine: TL para piyasası emeklilik fonlarının eşit ağırlıklı endeksi (kullanıcı tercihi)
+    names = emk_names()
+    pp = [c for c, n in names.items() if "PARA PIYASASI" in n.translate(TR).upper()
+          and os.path.exists(os.path.join(HIST, f"{c}.csv"))]
+    if pp:
+        out["dep"] = eq_index(pp)
+        out["src"]["dep"] = f"{len(pp)} TL para piyasası emeklilik fonunun eşit ağırlıklı ortalaması (fon gideri sonrası)"
 
     # Devlet katkısı fonları endeksi
     names = emk_names()

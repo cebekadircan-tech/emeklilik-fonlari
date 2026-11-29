@@ -136,7 +136,7 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
   </div>
 </section>
 <section id="tab-calc" hidden>
-  <p class="sub">Belli bir tutarı 1, 3, 5 ve 10 yıl önce yatırsaydın bugün ne kadar olurdu? Gram altın, dolar, mevduat, S&amp;P 500, Nasdaq 100 ve Portföyüm sekmesinde seçtiğin BES karışımı yan yana. Tüm rakamlar vergi öncesidir.</p>
+  <p class="sub">Belli bir tutarı 1, 3, 5 ve 10 yıl önce yatırsaydın bugün ne kadar olurdu? Gram altın, dolar, para piyasası, S&amp;P 500, Nasdaq 100 ve Portföyüm sekmesinde seçtiğin BES karışımı yan yana. Tüm rakamlar vergi öncesidir.</p>
   <div class="ctrl">
     <label>Tutar (TL)<input id="camt" type="text" inputmode="numeric" value="10.000.000"></label>
     <label>Yatırım<div class="seg" id="cmode"><button data-v="lump">Tek seferde</button><button data-v="month">Her ay bu tutar</button></div></label>
@@ -445,13 +445,13 @@ function view(x,dates,amt,end){ // x: nominal bugünkü değer → seçilen gös
   if(C.view==='usd'){const u=toS(C.M.usd);const iu=dates.reduce((a,d)=>a+amt/at(u,d),0);return{v:x/at(u,end),inv:iu,cur:'$'}}
   if(C.view==='real'){const ce=cpiAt(end);if(!ce)return null;const ir=dates.reduce((a,d)=>a+amt*ce/cpiAt(d),0);return{v:x,inv:ir,cur:'₺'}}
   return{v:x,inv,cur:'₺'}}
-const NAMES={gold:'Gram altın',usd:'Dolar',dep:'Mevduat',spx:'S&P 500',ndx:'Nasdaq 100',bes:'BES portföyüm',besdk:'BES + devlet katkısı'};
+const NAMES={gold:'Gram altın',usd:'Dolar',dep:'Para piyasası',spx:'S&P 500',ndx:'Nasdaq 100',bes:'BES portföyüm',besdk:'BES + devlet katkısı'};
 const CC={gold:'#ffd166',usd:'#7bd389',dep:'#a9c1da',spx:'#8fd3ff',ndx:'#c3a6ff',bes:'#ff9f68',besdk:'#ffffff'};
 async function cRun(){
   if(!C.M){try{C.M=await fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){$('cres').innerHTML='<p class="warn">Piyasa verisi henüz hazır değil; ilk güncelleme bitince burada görünecek.</p>';return}}
   const M=C.M,amt=+String($('camt').value).replace(/\D/g,'')||0;
   if(!amt){$('cres').innerHTML='<p class="hint">Bir tutar yaz.</p>';return}
-  if(C.view==='real'&&!M.cpi){$('cres').innerHTML='<p class="warn">Enflasyon (TÜFE) verisi henüz yok. EVDS anahtarı eklenince bu görünüm açılır.</p>';return}
+  if(C.view==='real'&&!M.cpi){$('cres').innerHTML='<p class="warn">Enflasyon (TÜFE) verisi yok. Bu görünüm için TCMB EVDS anahtarı gerekiyor; istersen eklemeyi tarif edebilirim.</p>';return}
   const S={};for(const k of['gold','usd','dep','spx','ndx'])if(M[k])S[k]=toS(M[k]);
   const items=P.items.filter(x=>+x[1]>0);let H=null,ws=null;
   if(items.length){try{H=await Promise.all(items.map(x=>hist(x[0])));ws=norm(items)}catch(e){H=null}}
@@ -477,10 +477,10 @@ async function cRun(){
   for(const b of $('cwin').children)b.setAttribute('aria-pressed',+b.dataset.v===C.win);
   for(const g of['cmode','cview'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===C[g==='cmode'?'mode':'view']);
   $('cmore').hidden=false;cChart();cRatios();
-  $('csrc').innerHTML=Object.entries(M.src||{}).map(([k,v])=>`<p><b>${esc({usd:'Dolar',gold:'Gram altın',spx:'S&P 500',ndx:'Nasdaq 100',cpi:'Enflasyon',dep:'Mevduat',dk:'Devlet katkısı fonları'}[k]||k)}:</b> ${esc(v)}</p>`).join('')+
+  $('csrc').innerHTML=Object.entries(M.src||{}).map(([k,v])=>`<p><b>${esc({usd:'Dolar',gold:'Gram altın',spx:'S&P 500',ndx:'Nasdaq 100',cpi:'Enflasyon',dep:'Para piyasası',dk:'Devlet katkısı fonları'}[k]||k)}:</b> ${esc(v)}</p>`).join('')+
    `<p><b>BES:</b> TEFAS günlük fiyatları; oranlar başta senin yazdığın gibi, sonra dengelenmez. Aylık modda her katkı aynı oranlarla bölünür.</p>
    <p><b>Devlet katkısı:</b> 2013–2021 %25, 2022–2025 %30, 2026'dan itibaren %20; yıllık üst sınır o yılın brüt asgari ücret toplamı × oran. 2022'den sonra sınırı aşan katkılar sonraki yıllarda devlet katkısı almaya devam eder (her yıl 15 Ocak'ta yansıtıldı varsayıldı). Devlet katkısı, devlet katkısı fonlarının ortalamasıyla değerlenir. Hak ediş: 3 yıl %15, 6 yıl %35, 10 yıl %60; 10 yıl + 56 yaş %100. Tablodaki "BES + devlet katkısı" tamamını gösterir, hak edilen oran altında yazar.</p>
-   <p><b>Vergiler ve masraflar:</b> Hesaplara dahil değil (mevduat stopajı, BES çıkış stopajı, yurt dışı ETF vergisi, döviz alım-satım makası). Fon fiyatları fon yönetim giderlerinden sonra oluştuğu için onlar zaten içeride.</p>
+   <p><b>Vergiler ve masraflar:</b> Hesaplara dahil değil (BES çıkış stopajı, para piyasası fonu stopajı, yurt dışı ETF vergisi, döviz alım-satım makası). Fon fiyatları fon yönetim giderlerinden sonra oluştuğu için onlar zaten içeride.</p>
    <p><b>Enflasyondan arındırılmış:</b> Her katkı TÜFE ile bugünkü paraya çevrilip toplandı; bugünkü değer bununla karşılaştırıldı.</p>`}
 function cSeries(k,y){ // seçilen ufukta katkıların zaman içindeki değeri
   const R=C.R[y],r=R.rows[k];if(!r)return null;
@@ -515,7 +515,7 @@ function cRatios(){
   let h='';for(const k of['gold','usd','spx','ndx'])if(R.rows[k])h+=row(k,metr(series([R.rows[k].s],[1],y,C.end)));
   if(R.rows.bes){const b=R.rows.bes.funds.map(f=>f.s);h+=row('bes',metr(series(b,norm(P.items.filter(x=>+x[1]>0)),y,C.end)))}
   $('crat').innerHTML=h||'<tr><td colspan="7">veri yok</td></tr>';
-  $('crf').textContent=dep?`Risksiz getiri olarak aynı dönemin mevduat getirisi (yıllık ${pct(rf)}) kullanıldı; mevduatın kendisi bu yüzden tabloda yok.`:''}
+  $('crf').textContent=dep?`Risksiz getiri olarak aynı dönemin para piyasası getirisi (yıllık ${pct(rf)}) kullanıldı; para piyasasının kendisi bu yüzden tabloda yok.`:''}
 function cSched(){clearTimeout(C.timer);C.timer=setTimeout(cRun,300)}
 $('camt').addEventListener('input',e=>{const n=String(e.target.value).replace(/\D/g,'');e.target.value=n?(+n).toLocaleString('tr-TR'):'';cSched()});
 $('cmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.mode=b.dataset.v;cRun()};
