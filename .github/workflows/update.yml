@@ -3,7 +3,10 @@ name: Fon verisini güncelle
 on:
   schedule:
     - cron: "17 10 * * 1-5"   # hafta içi 13:17 (Türkiye saati)
-  workflow_dispatch: {}        # Actions sekmesinden elle çalıştırma
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["update.py", ".github/workflows/update.yml"]        # Actions sekmesinden elle çalıştırma
 
 permissions:
   contents: write
