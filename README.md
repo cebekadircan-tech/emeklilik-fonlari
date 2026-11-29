@@ -6,6 +6,9 @@ Arama kutusuna "altın", "yabancı", "dolar", "euro" yazınca o varlığı portf
 
 - `update.py`: fiyatları ve portföy dağılımını çeker, metrikleri hesaplar, `data.json` yazar
 - `index.html`: sayfa (GitHub Pages, kök klasör)
+- `akis.py`: pytefas ile pay sayısı, yatırımcı sayısı ve fon büyüklüğünü çeker (`akis/*.csv`, ilk çalışmada 400 gün geriye), net para girişini hesaplar, `flows.json` yazar — "Para nereye gidiyor?" sekmesi
+- `.github/workflows/akis.yml`: para akışı verisini hafta içi her gün günceller
+- "Strateji testi" sekmesi tarayıcıda `hist/*.csv` fiyatlarıyla çalışır (yıllık dengeleme, kazananı takip, düşeni alma, al-tut)
 - `.github/workflows/update.yml`: hafta içi her gün otomatik çalışma
 
 Kaynak: TEFAS (fiyat: ofzorbaci.github.io/tefas-fon-api, dağılım: pytefas). Yatırım tavsiyesi değildir.
