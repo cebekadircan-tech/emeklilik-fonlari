@@ -71,8 +71,8 @@ def theme(name):
 # Kolon adları pytefas sürümüne göre değişebileceği için anahtar kelimeyle eşleştirilir.
 GROUPS = {
     "altin": ["gold", "precious", "metal", "altin"],
-    "yabanci": ["foreign_stock", "foreign_equity", "foreign_share", "foreign_etf", "yabanci_hisse"],
-    "doviz": ["eurobond", "fx", "foreign_currency", "foreign_debt", "foreign_bond",
+    "yabanci": ["foreign_stock", "foreign_equity", "foreign_share", "foreign_etf", "foreign_security", "yabanci_hisse"],
+    "doviz": ["eurobond", "fx", "foreign_currency", "foreign_debt", "foreign_bond", "external_debt", "foreign_lease",
               "foreign_government", "foreign_private", "doviz"],
 }
 

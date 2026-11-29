@@ -76,7 +76,7 @@ tr.det .in{position:sticky;left:12px;max-width:calc(100vw - 64px)}
 
   <footer>
     <p id="meta"></p>
-    <p><b>Yöntem:</b> Günlük getiri = bugünkü fiyat / dünkü fiyat − 1. Yıllık ortalama getiri = ortalama × 252; standart sapma ve aşağı yönlü sapma × √252. Sharpe = (ortalama getiri − risksiz) / standart sapma. Sortino = (ortalama getiri − risksiz) / aşağı yönlü sapma. Calmar = yıllık bileşik getiri / |maksimum geri çekilme|. Sortino / Sharpe = oynaklık / aşağı yönlü sapma (faizden etkilenmez; 1,4 civarı nötr, üstü oynaklığın daha çok yukarı yönlü olduğunu gösterir). Varlık filtresi, TEFAS'taki güncel portföy dağılımına bakar: "Altın" seçip "Ağırlıklı" dersen portföyünün en az %50'si altın/kıymetli maden olan tüm fonlar (karma ve değişkenler dahil) gelir; "İçeren" dersen azıcık bile altın tutanlar gelir. Yabancı hisse ve döviz için de aynı. Dolar ve euro ayrımı portföy verisinde yok; bu ikisi fon adına göre ayrılır (adında dolar/euro geçenler). Dağılım verisi alınamadığı günlerde filtre fon adına göre çalışır ve Varlık % sütununda "ad" yazar. "Ortak" sıralama, üç metrikteki sıraların ortalamasıdır. Risksiz faiz önerisi, seçilen dönemde Para Piyasası emeklilik fonlarının yıllık bileşik getirilerinin medyanıdır; dilediğin gibi değiştirebilirsin. Kategoriler fon adından çıkarılır.</p>
+    <p><b>Yöntem:</b> Günlük getiri = bugünkü fiyat / dünkü fiyat − 1. Yıllık ortalama getiri = ortalama × 252; standart sapma ve aşağı yönlü sapma × √252. Sharpe = (ortalama getiri − risksiz) / standart sapma. Sortino = (ortalama getiri − risksiz) / aşağı yönlü sapma. Calmar = yıllık bileşik getiri / |maksimum geri çekilme|. Sortino / Sharpe = oynaklık / aşağı yönlü sapma (faizden etkilenmez; 1,4 civarı nötr, üstü oynaklığın daha çok yukarı yönlü olduğunu gösterir). Varlık filtresi, TEFAS'taki güncel portföy dağılımına bakar: "Altın" seçip "Ağırlıklı" dersen portföyünün en az %50'si altın/kıymetli maden olan tüm fonlar (karma ve değişkenler dahil) gelir; "İçeren" dersen azıcık bile altın tutanlar gelir. Yabancı hisse ve döviz için de aynı. Dolar ve euro ayrımı portföy verisinde yok; bu ikisi fon adına göre ayrılır (adında dolar/euro geçenler). Ayrıca adında o varlık geçen fonlar da listeye girer (ör. fon sepeti teknoloji fonları yabancı fonları "yatırım fonu" kalemiyle tuttuğu için yüzdesi düşük görünebilir); bunlarda yüzdenin yanında * işareti olur. Dağılım verisi alınamazsa "ad" yazar. "Ortak" sıralama, üç metrikteki sıraların ortalamasıdır. Risksiz faiz önerisi, seçilen dönemde Para Piyasası emeklilik fonlarının yıllık bileşik getirilerinin medyanıdır; dilediğin gibi değiştirebilirsin. Kategoriler fon adından çıkarılır.</p>
     <p>Geçmiş performans geleceğin garantisi değildir; bu sayfa yatırım tavsiyesi değildir.</p>
   </footer>
 </main>
@@ -103,7 +103,8 @@ function assetPct(f){const a=st.asset;const g=f.g,nm=up(f.name);
   if(a==='dolar'||a==='euro')return RX[a].test(nm)?(g?g.doviz:100):0;
   if(g)return g[a]??0;
   return RX[a].test(nm)?100:0}
-function assetOk(f){return assetPct(f)>=st.thr}
+const nameHit=f=>RX[st.asset].test(up(f.name));
+function assetOk(f){return assetPct(f)>=st.thr||(st.asset!=='dolar'&&st.asset!=='euro'&&nameHit(f))}
 const TRN={stock:'Hisse',foreign_stock:'Yabancı hisse',government_bond:'Devlet tahvili',repo:'Repo',reverse_repo:'Ters repo',eurobond:'Eurobond',precious_metals:'Kıymetli maden',gold:'Altın',deposit:'Mevduat',fx_deposit:'Döviz mevduat',participation_account:'Katılım hesabı',lease_certificate:'Kira sertifikası',fund_participation:'Fon katılma payı',foreign_etf:'Yabancı BYF',private_sector_bond:'Özel sektör tahvili',treasury_bill:'Hazine bonosu'};
 function rfSuggest(){
   const v=D.funds.filter(f=>f.cat==='Para Piyasası'&&f.w[st.win]).map(f=>f.w[st.win].cagr).sort((a,b)=>a-b);
@@ -146,7 +147,7 @@ function render(){
       const v=x[c.k];
       if(c.m){const p=x['p_'+c.k];return`<td class="m">${num(v)}<i style="--p:${(p*100).toFixed(0)}%;--c:${p>=.67?'var(--good)':p<=.33?'var(--bad)':'var(--mute)'}"></i></td>`}
       if(c.x)return`<td>${num(v)}x</td>`;
-      if(c.a)return`<td><b>${v>=99.95&&!f.g?'ad':num(v,0)+'%'}</b></td>`;
+      if(c.a)return`<td><b>${!f.g?'ad':num(v,0)+'%'}${f.g&&v<st.thr?'*':''}</b></td>`;
       return`<td class="${v<0?'neg':''}">${pct(v)}</td>`}).join('');
     const det=st.open===f.code?`<tr class="det"><td colspan="${CS.length}"><div class="in">
       <b>${esc(f.name)}</b><br>
