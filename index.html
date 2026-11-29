@@ -82,7 +82,7 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:0 0 auto;padding:10px 12px}
 .dbar{position:relative;width:150px;height:12px;margin-left:auto}.dbar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
 .dbar i{position:absolute;top:0;bottom:0;border-radius:2px}.dbar i.p{left:50%;background:var(--sky)}.dbar i.n{right:50%;background:var(--pink)}
-.pos{color:var(--sky)}#fper button,#fby button,#swin button,#slb button,#slog button{flex:1 0 auto}tr.sel td{background:#123a66}
+.pos{color:var(--sky)}.mwg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.mwg label{color:var(--ink)!important;font-size:14px!important}.mwg input{width:100%;text-align:right}@media(max-width:600px){.mwg{grid-template-columns:repeat(3,minmax(0,1fr))}}#smode button,#mlb button,#mwin button{flex:1 0 auto}#fper button,#fby button,#swin button,#slb button,#slog button{flex:1 0 auto}tr.sel td{background:#123a66}
 .btn[aria-pressed=true]{background:var(--sky);color:var(--bg)}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ctrl{gap:12px}.ctrl label{flex:1 1 140px}.ctrl label:has(.seg){flex:1 1 100%}.seg button{padding:0 8px;font-size:14px}input[type=number]{width:100%}#q{width:100%}td.f{min-width:150px}}
@@ -178,7 +178,30 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
   <details class="notes"><summary>Yöntem ve sınırlar</summary><div id="fsrc"></div></details>
 </section>
 <section id="tab-str" hidden>
-  <p class="sub">Bir kategorinin fonları arasında geçiş yapan basit kuralları geçmiş fiyatlarda dener ve hepsini eşit ağırlıkla alıp hiç dokunmamakla (al-tut) karşılaştırır. Kurallar ayda bir karar verir; BES'teki yılda 12 değişiklik sınırı hiç aşılmaz. Değişiklikler karar gününden bir iş günü sonraki fiyattan yapılır.</p>
+  <div class="seg" id="smode" style="max-width:440px;margin-top:18px"><button data-v="model">Aylık model portföy</button><button data-v="cat">Kategori içi</button></div>
+  <div id="smodel" hidden>
+  <p class="sub" style="margin-top:14px">Her varlık sınıfından, son 3 ya da 6 ayda en çok kazandıran <b>1 fon</b> seçilir: "bu ay bu fonlar". Her ay yeniden bakılır; bir sınıfın birincisi değiştiyse portföy o ayın fonlarıyla ve aşağıdaki oranlarla yeniden kurulur (1 değişiklik). Hiçbiri değişmediyse dokunulmaz. Sonuç al-tut ve diğer yatırımlarla karşılaştırılır.</p>
+  <div class="ctrl">
+    <label>Şirket<select id="mco"></select></label>
+    <label>OKS<select id="moks"><option value="no">OKS hariç</option><option value="all">Tümü</option><option value="only">Sadece OKS</option></select></label>
+    <label>Bakış süresi<div class="seg" id="mlb"><button data-v="3">Son 3 ay</button><button data-v="6">Son 6 ay</button></div></label>
+    <label style="flex:1 1 100%">Oranlar (%) — bir sınıfı çıkarmak için 0 yaz<div class="mwg" id="mw"></div></label>
+  </div>
+  <p class="hint" id="minfo"></p>
+  <h2>Bu ay hangi fonlar? <span class="hint" id="mnowlbl"></span></h2>
+  <div class="scroll"><table><thead><tr><th>Sınıf</th><th>Oran</th><th>1. fon</th><th>Getiri</th><th>2.</th><th>3.</th></tr></thead><tbody id="mnow"><tr><td class="empty" colspan="6">Hesaplanıyor…</td></tr></tbody></table></div>
+  <h2>1, 3 ve 5 yılda ne kazandırdı?</h2>
+  <div id="msum"></div>
+  <h2>Ayrıntı <span class="hint" id="mlbl"></span></h2>
+  <div class="seg" id="mwin" style="max-width:300px"><button data-v="1">1 yıl</button><button data-v="3">3 yıl</button><button data-v="5">5 yıl</button></div>
+  <div id="mdet" style="margin-top:10px"></div>
+  <div class="fig" id="mfig"><svg id="msvg" role="img" aria-label="Model portföy ve diğer yatırımların değer grafiği"></svg></div>
+  <div class="leg" id="mleg"></div>
+  <h2>Değişiklik geçmişi <span class="hint" id="mlbl2"></span></h2>
+  <div class="scroll" style="max-height:440px;overflow-y:auto"><table><thead><tr><th>Tarih</th><th>Değişen sınıf: çıkan → giren</th><th>Portföy değeri</th></tr></thead><tbody id="mlog"></tbody></table></div>
+  </div>
+  <div id="scatwrap">
+  <p class="sub" style="margin-top:14px">Bir kategorinin fonları arasında geçiş yapan basit kuralları geçmiş fiyatlarda dener ve hepsini eşit ağırlıkla alıp hiç dokunmamakla (al-tut) karşılaştırır. Kurallar ayda bir karar verir; BES'teki yılda 12 değişiklik sınırı hiç aşılmaz. Değişiklikler karar gününden bir iş günü sonraki fiyattan yapılır.</p>
   <div class="ctrl">
     <label>Kategori<select id="scat"></select></label>
     <label>Şirket<select id="sco"></select></label>
@@ -200,7 +223,9 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
     <div class="seg" id="slog" style="max-width:420px"><button data-v="win">Kazananı takip</button><button data-v="los">Düşeni alma</button><button data-v="yr">Yıllık dengeleme</button></div>
     <div class="scroll" style="margin-top:10px;max-height:420px;overflow-y:auto"><table><thead><tr><th>Tarih</th><th>Çıkan</th><th>Giren</th><th>Portföy değeri</th></tr></thead><tbody id="slogrows"></tbody></table></div>
   </div>
+  </div>
   <details class="notes"><summary>Yöntem ve sınırlar</summary>
+    <p><b>Aylık model portföy:</b> Sınıflar: Yabancı hisse (adı yabancı/teknoloji temalı ya da portföyünün en az %50'si yabancı hisse olan fonlar), Yerli hisse (hisse senedi ve endeks fonları), Eurobond (dış borçlanma araçları fonları), Altın, Emtia (emtia, gümüş ve kıymetli madenler fonları), Likit (para piyasası fonları). Her ay her sınıfta son 3/6 ayın getirisine göre birinci fon seçilir; karar günü kapanış fiyatlarıyla verilir, değişiklik bir iş günü sonraki fiyattan yapılır. Bir sınıfta son 3/6 aylık geçmişi olan fon henüz yoksa o sınıfın payı sınıftaki mevcut fonlara eşit bölünür; sınıfta hiç fon yoksa payı diğer sınıflara orantılı dağıtılır (ör. emtia fonları 2022'den önce yok). Model al-tut: dönem başında her sınıfın payı o sınıftaki tüm fonlara eşit bölünür, sonra hiç dokunulmaz. Diğer yatırımlar Ne kadar olurdu? sekmesiyle aynı veridir (TL bazında; S&amp;P 500 ve Nasdaq 100 temettü dahil ETF, para piyasası 13 fonun ortalaması). Gerçekte değişiklik yalnızca kendi şirketinin fonları arasında yapılabilir; Şirket filtresinde kendi şirketini seç.</p>
     <p><b>Al-tut:</b> Dönem başında fiyatı olan tüm fonlara eşit para konur, sonra hiç değiştirilmez.</p>
     <p><b>Yıllık dengeleme:</b> Aynı başlangıç; her 12 ayda bir o gün yaşayan tüm fonlara yeniden eşit dağıtılır (sonradan açılan fonlar da katılır). Yılda 1 değişiklik.</p>
     <p><b>Kazananı takip:</b> Her ay, son 3 ya da 6 ayda en çok getiri sağlayan 1–3 fon eşit ağırlıkla tutulur. Seçilen fonlar aynı kaldıysa hiçbir şey yapılmaz (değişiklik sayılmaz). <b>Düşeni alma</b> aynı kural, ama en az getiri sağlayan fonlarla.</p>
@@ -437,7 +462,7 @@ const HASH={calc:'#hesap',akis:'#akis',str:'#strateji'};
 function tab(t){for(const k of['fon','port','calc','akis','str']){$('tab-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}
   if(t==='port'){pHash();if(!P.items.length)pRun()}
   else{try{history.replaceState(null,'',location.pathname+(HASH[t]||''))}catch(e){}}
-  if(t==='calc')cRun();if(t==='akis')fRun();if(t==='str')sRun();try{const b=$('t-'+t),n=b.parentNode;n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2}catch(e){}}
+  if(t==='calc')cRun();if(t==='akis')fRun();if(t==='str')sTab();try{const b=$('t-'+t),n=b.parentNode;n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2}catch(e){}}
 for(const k of['fon','port','calc','akis','str'])$('t-'+k).onclick=()=>tab(k);
 $('padd').addEventListener('change',e=>{if(pAdd(e.target.value))e.target.value=''});
 $('padd').addEventListener('keydown',e=>{if(e.key==='Enter'&&pAdd(e.target.value))e.target.value=''});
@@ -760,6 +785,123 @@ $('sco').onchange=e=>{SG.co=e.target.value;sSched()};
 $('soks').onchange=e=>{SG.oks=e.target.value;sSched()};
 for(const[g,k]of[['swin','win'],['slb','lb'],['sn','n']])$(g).onclick=e=>{const b=e.target.closest('button');if(!b)return;SG[k]=+b.dataset.v;store.set(g,SG[k]);sSched()};
 $('slog').onclick=e=>{const b=e.target.closest('button');if(!b)return;SG.log=b.dataset.v;sLog()};
+
+/* ---------- Aylık model portföy ---------- */
+const MC=[['yab','Yabancı hisse'],['yer','Yerli hisse'],['eur','Eurobond'],['alt','Altın'],['emt','Emtia'],['lik','Likit']];
+const coKey=c=>{const w=up(c).replace(/\s+/g,' ').trim().split(' ');return w[0]==='ALLIANZ'?w.slice(0,2).join(' '):w[0]};
+function mClass(f){const n=up(f.name),g=f.g||{};
+  if(f.cat!=='Döviz Borçlanma'&&(f.tema==='Yabancı / Teknoloji'||(g.yabanci||0)>=50))return'yab';
+  if(f.cat==='Hisse Senedi'||f.cat==='Endeks')return'yer';
+  if(f.cat==='Döviz Borçlanma')return'eur';
+  if(f.cat==='Altın')return'alt';
+  if(/EMTİA|GÜMÜŞ|KIYMETLİ MADEN/.test(n))return'emt';
+  if(f.cat==='Para Piyasası')return'lik';
+  return null}
+const MM={mode:store.get('smode','model'),co:store.get('mco','all'),oks:'no',lb:+store.get('mlb','6'),win:+store.get('mwin','3'),
+  w:(()=>{try{return JSON.parse(store.get('mw','null'))||null}catch(e){return null}})()||{yab:20,yer:20,eur:15,alt:15,emt:10,lik:20},run:0,timer:null,res:null};
+const MK={model:'Model portföy (aylık kazanan)',hold:'Model al-tut',gold:'Gram altın',usd:'Dolar',dep:'Para piyasası',spx:'S&P 500',ndx:'Nasdaq 100'};
+const MCOL={model:'#ffffff',hold:'#ff9f68',gold:'#ffd166',usd:'#7bd389',dep:'#a9c1da',spx:'#8fd3ff',ndx:'#c3a6ff'};
+function mFill(){
+  const cos={};D.funds.forEach(f=>{if(mClass(f)){const k=coKey(f.co);if(!cos[k])cos[k]=short(f.co)||f.co}});
+  const ks=Object.keys(cos).sort((a,b)=>a.localeCompare(b,'tr'));if(MM.co!=='all'&&!cos[MM.co])MM.co='all';
+  $('mco').innerHTML='<option value="all">Tümü (tüm şirketler)</option>'+ks.map(k=>`<option value="${esc(k)}">${esc(cos[k])}</option>`).join('');$('mco').value=MM.co;$('moks').value=MM.oks;
+  if(!$('mw').children.length)$('mw').innerHTML=MC.map(([k,n])=>`<label>${n}<input type="number" min="0" max="100" step="5" inputmode="decimal" data-k="${k}" value="${MM.w[k]??0}"></label>`).join('');
+  for(const[g,k]of[['mlb','lb'],['mwin','win']])for(const b of $(g).children)b.setAttribute('aria-pressed',+b.dataset.v===MM[k]);
+  for(const b of $('smode').children)b.setAttribute('aria-pressed',b.dataset.v===MM.mode)}
+/* ortak ızgara üzerinde tüm sınıfların fonları */
+function mSim(CL,G,lb,rule){
+  const{g,P}=G,K=g.length;
+  const alive=(i,k)=>P[i][k]!=null&&dayN(G.last[i])>=dayN(g[k])-7;
+  const rank=(c,k)=>{const back=addM(g[k],-lb),el=[];
+    for(const i of c.ix){if(!alive(i,k))continue;const h=G.hs[i],j=lastIdx(h.d,back);if(j<0||dayN(back)-dayN(h.d[j])>10)continue;el.push([i,P[i][k]/h.p[j]-1])}
+    return el.sort((a,b)=>b[1]-a[1])};
+  // sınıf başına tutulacak fonlar: sıralanabiliyorsa 1. fon, değilse (geçmiş yetmiyorsa) sınıftaki fonlara eşit
+  const picks=k=>CL.map(c=>{const r=rank(c,k);if(r.length)return[r[0][0]];return c.ix.filter(i=>alive(i,k))});
+  const lab=a=>!a.length?'–':a.length===1?G.codes[a[0]]:`eşit ${a.length} fon`;
+  const tgt=(p,k)=>{const t=[];p.forEach((a,j)=>{const ok=a.filter(i=>P[i][k]!=null);ok.forEach(i=>t.push([i,CL[j].w/ok.length]))});return t};
+  const N=P.length,units=new Array(N).fill(0);
+  const buy=(tg,V,k)=>{units.fill(0);const t=tg.reduce((a,x)=>a+x[1],0);if(!t)return false;for(const[i,w]of tg)units[i]+=V*w/t/P[i][k];return true};
+  let cur;
+  if(rule==='hold'){const tg=[];CL.forEach(c=>{const a=c.ix.filter(i=>alive(i,0));a.forEach(i=>tg.push([i,c.w/a.length]))});if(!buy(tg,1,0))return null}
+  else{cur=picks(0);if(!buy(tgt(cur,0),1,0))return null}
+  const dec=new Set();if(rule!=='hold')for(let m=1;;m++){const d=addM(g[0],m);if(d>g[K-1])break;let k=lastIdx(g,d);if(g[k]<d)k++;if(k<K-1)dec.add(k)}
+  const v=new Array(K),log=[];let pend=null;
+  for(let k=0;k<K;k++){let V=0;for(let i=0;i<N;i++)if(units[i])V+=units[i]*P[i][k];v[k]=V;
+    if(pend){const np=pend.map(a=>a.filter(i=>P[i][k]!=null));
+      const ch=[];np.forEach((a,j)=>{if(a.join()!==cur[j].join())ch.push([CL[j].n,lab(cur[j]),lab(a)])});
+      if(ch.length){buy(tgt(np,k),V,k);cur=np;log.push({d:g[k],ch,v:V})}
+      pend=null}
+    if(dec.has(k))pend=picks(k)}
+  const yrs={};for(const c of log){const y=c.d.slice(0,4);yrs[y]=(yrs[y]||0)+1}
+  return{dates:g,v,log,maxY:Math.max(0,...Object.values(yrs)),rank,picks}}
+function mGrid(CL,hs,codes,S,end){
+  const all=[];CL.forEach(c=>c.ix.forEach(i=>all.push(i)));
+  const set=new Set([S]);for(const i of all)for(const d of hs[i].d)if(d>S&&d<=end)set.add(d);
+  const g=[...set].sort(),P=hs.map((h,i)=>{if(!all.includes(i))return new Array(g.length).fill(null);let j=lastIdx(h.d,g[0]);const a=new Array(g.length);
+    for(let k=0;k<g.length;k++){while(j+1<h.d.length&&h.d[j+1]<=g[k])j++;a[k]=j>=0?h.p[j]:null}return a});
+  return{g,P,hs,codes,last:hs.map(h=>h.d[h.d.length-1])}}
+async function mRun(){
+  mFill();const run=++MM.run;
+  const U=D.funds.filter(f=>mClass(f)&&(MM.co==='all'||coKey(f.co)===MM.co)&&(MM.oks==='all'||(MM.oks==='only'?f.oks:!f.oks)));
+  const CL=MC.map(([k,n])=>({k,n,w:+MM.w[k]||0,ix:[]}));U.forEach((f,i)=>{const c=CL.find(c=>c.k===mClass(f));c.ix.push(i)});
+  const act=CL.filter(c=>c.w>0&&c.ix.length);
+  const miss=CL.filter(c=>c.w>0&&!c.ix.length).map(c=>c.n);
+  if(!act.length){$('mnow').innerHTML='<tr><td colspan="6" class="empty">Bu şirkette seçili sınıflarda fon yok ya da tüm oranlar 0.</td></tr>';$('msum').innerHTML=$('mdet').innerHTML='';return}
+  $('mnow').innerHTML=`<tr><td colspan="6" class="empty">${U.length} fonun fiyatları yükleniyor…</td></tr>`;
+  let hs;try{hs=await Promise.all(U.map(f=>hist(f.code)))}catch(e){$('mnow').innerHTML=`<tr><td colspan="6" class="warn">Fiyat verisi yüklenemedi (${esc(e.message)}).</td></tr>`;return}
+  if(!C.M)try{C.M=await fetch('market.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}
+  if(run!==MM.run)return;
+  const codes=U.map(f=>f.code),end=hs.reduce((m,h)=>h.d[h.d.length-1]>m?h.d[h.d.length-1]:m,'0000');
+  const tw=act.reduce((a,c)=>a+c.w,0);
+  $('minfo').innerHTML=`${act.map(c=>`${c.n} %${num(c.w/tw*100,0)} (${c.ix.length} fon)`).join(' · ')}${miss.length?` · <span class="warn">fonu olmayan: ${esc(miss.join(', '))}</span>`:''}${tw!==100?' · oranlar 100\'e ölçeklendi':''}`;
+  const R={};
+  for(const y of[1,3,5]){
+    const S=yearsBack(end,y),G=mGrid(act,hs,codes,S,end);if(G.g.length<40){R[y]=null;continue}
+    const rf=await sRf(y,end);if(run!==MM.run)return;
+    const o={G,rf,rows:{}};
+    const mo=mSim(act,G,MM.lb,'model');if(mo)o.rows.model={sr:mo,m:metr(mo)};
+    const ho=mSim(act,G,MM.lb,'hold');if(ho)o.rows.hold={sr:ho,m:metr(ho)};
+    if(C.M)for(const k of['gold','usd','dep','spx','ndx'])if(C.M[k]){const sr=series([toS(C.M[k])],[1],y,end);if(sr){const s0=sr.v[0];o.rows[k]={sr:{dates:sr.dates,v:sr.v.map(x=>x/s0)},m:metr(sr)}}}
+    R[y]=o}
+  MM.res={R,act,end,G:R[1]?R[1].G:null};
+  // bu ay
+  const any=[1,3,5].map(y=>R[y]).find(Boolean);
+  if(any){const G=any.G,k=G.g.length-1,mo=mSim(act,G,MM.lb,'model')||{rank:null};
+    $('mnowlbl').textContent=`· ${dt(end)} fiyatlarıyla, son ${MM.lb} ay`;
+    $('mnow').innerHTML=act.map(c=>{const r=mo.rank?mo.rank(c,k):[];const f=i=>`<span class="code">${esc(codes[i])}</span><span class="nm">${esc(short(U[i].name))}</span>`;
+      const o=x=>x?`<span class="code">${esc(codes[x[0]])}</span><span class="nm ${x[1]<0?'neg':''}">${pct(x[1])}</span>`:'–';
+      return`<tr><td class="f"><b>${esc(c.n)}</b></td><td>%${num(c.w/tw*100,0)}</td><td class="f" style="text-align:left">${r[0]?f(r[0][0]):'<span class="hint">yeterli geçmişi olan fon yok</span>'}</td><td class="${r[0]&&r[0][1]<0?'neg':'pos'}"><b>${r[0]?pct(r[0][1]):'–'}</b></td><td>${o(r[1])}</td><td>${o(r[2])}</td></tr>`}).join('')}
+  // özet matris
+  const keys=['model','hold','gold','usd','dep','spx','ndx'].filter(k=>[1,3,5].some(y=>R[y]&&R[y].rows[k]));
+  const best=y=>R[y]?Math.max(...Object.values(R[y].rows).map(r=>r.m?r.m.tot:-1e9)):null;
+  $('msum').innerHTML=`<div class="scroll"><table class="ctab"><thead><tr><th>Toplam getiri</th><th>1 yıl</th><th>3 yıl</th><th>5 yıl</th></tr></thead><tbody>${keys.map(k=>`<tr${k==='model'?' class="top"':''}><td class="f"><i class="dot" style="background:${MCOL[k]}"></i>${MK[k]}</td>${[1,3,5].map(y=>{const r=R[y]&&R[y].rows[k];if(!r||!r.m)return'<td class="hint">veri yok</td>';
+      return`<td${Math.abs(r.m.tot-best(y))<1e-12?' class="best"':''}><b class="${r.m.tot<0?'neg':''}">${pct(r.m.tot,0)}</b><span class="nm">yıllık ${pct(r.m.cagr)} · Sharpe ${num((r.m.mu-R[y].rf)/r.m.sd)}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="hint">TL bazında, vergi öncesi. Her sütunda en çok kazandıran vurgulu. Değişiklik sayısı: ${[1,3,5].map(y=>R[y]&&R[y].rows.model?`${y} yılda ${R[y].rows.model.sr.log.length}`:'').filter(Boolean).join(', ')} (yılda en çok ${Math.max(0,...[1,3,5].map(y=>R[y]&&R[y].rows.model?R[y].rows.model.sr.maxY:0))}).</p>`;
+  mDet()}
+function mDet(){
+  const r=MM.res;if(!r)return;const avail=[1,3,5].filter(y=>r.R[y]);if(!avail.includes(MM.win))MM.win=avail[avail.length-1];
+  for(const b of $('mwin').children){b.setAttribute('aria-pressed',+b.dataset.v===MM.win);b.disabled=!avail.includes(+b.dataset.v)}
+  const o=r.R[MM.win];if(!o){$('mdet').innerHTML='';return}
+  $('mlbl').textContent=`· ${MM.win} yıl, ${dt(o.G.g[0])} – ${dt(r.end)}, risksiz ${pct(o.rf)}`;
+  const ks=['model','hold','gold','usd','dep','spx','ndx'].filter(k=>o.rows[k]&&o.rows[k].m);
+  const q=m=>({sh:(m.mu-o.rf)/m.sd,so:(m.mu-o.rf)/m.dd,ca:m.mdd<0?m.cagr/-m.mdd:null});
+  const bst=f=>Math.max(...ks.map(k=>f(o.rows[k].m)??-1e9));
+  const B={sh:bst(m=>q(m).sh),so:bst(m=>q(m).so),ca:bst(m=>q(m).ca),cagr:bst(m=>m.cagr),mdd:bst(m=>m.mdd)};
+  const c=(v,b)=>v!=null&&Math.abs(v-b)<1e-12?' class="best"':'';
+  $('mdet').innerHTML=`<div class="scroll"><table class="ctab"><thead><tr><th>${MM.win} yıl</th><th>Sharpe</th><th>Sortino</th><th>Calmar</th><th>Toplam getiri</th><th>Yıllık bileşik</th><th>Maks. düşüş</th><th>Oynaklık</th><th>Değişiklik</th></tr></thead><tbody>${ks.map(k=>{const m=o.rows[k].m,z=q(m);
+    return`<tr${k==='model'?' class="top"':''}><td class="f"><i class="dot" style="background:${MCOL[k]}"></i>${MK[k]}</td><td${c(z.sh,B.sh)}>${num(z.sh)}</td><td${c(z.so,B.so)}>${num(z.so)}</td><td${c(z.ca,B.ca)}>${num(z.ca)}</td><td class="${m.tot<0?'neg':''}">${pct(m.tot)}</td><td${c(m.cagr,B.cagr)}>${pct(m.cagr)}</td><td${c(m.mdd,B.mdd)}><span class="neg">${pct(m.mdd)}</span></td><td>${pct(m.sd)}</td><td>${k==='model'?o.rows.model.sr.log.length:'–'}</td></tr>`}).join('')}</tbody></table></div>`;
+  lineChart($('msvg'),ks.slice().reverse().map(k=>({d:o.rows[k].sr.dates,v:o.rows[k].sr.v.map(x=>x/o.rows[k].sr.v[0]*100),c:MCOL[k],w:k==='model'?3:k==='hold'?2:1.5})),o.G.g[0],r.end,'m');
+  $('mleg').innerHTML=ks.map(k=>{const v=o.rows[k].sr.v;return`<span><i style="background:${MCOL[k]};height:${k==='model'?3:2}px"></i>${MK[k]} ${num(v[v.length-1]/v[0]*100,0)}</span>`}).join('');
+  const L=o.rows.model?o.rows.model.sr.log:[];$('mlbl2').textContent=`· ${MM.win} yıl, ${L.length} değişiklik`;
+  $('mlog').innerHTML=L.length?[...L].reverse().map(x=>`<tr><td>${dt(x.d)}</td><td style="text-align:left;white-space:normal">${x.ch.map(([n,a,b])=>`${esc(n)}: ${esc(a)} → <b>${esc(b)}</b>`).join(' · ')}</td><td>${num(x.v*100,1)}</td></tr>`).join(''):'<tr><td colspan="3" class="empty">Değişiklik yok.</td></tr>'}
+function sTab(){mFill();$('smodel').hidden=MM.mode!=='model';$('scatwrap').hidden=MM.mode==='model';if(MM.mode==='model')mRun();else sRun()}
+function mSched(){clearTimeout(MM.timer);MM.timer=setTimeout(mRun,250)}
+$('smode').onclick=e=>{const b=e.target.closest('button');if(!b)return;MM.mode=b.dataset.v;store.set('smode',MM.mode);sTab()};
+$('mco').onchange=e=>{MM.co=e.target.value;store.set('mco',MM.co);mSched()};
+$('moks').onchange=e=>{MM.oks=e.target.value;mSched()};
+$('mlb').onclick=e=>{const b=e.target.closest('button');if(!b)return;MM.lb=+b.dataset.v;store.set('mlb',MM.lb);mSched()};
+$('mwin').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;MM.win=+b.dataset.v;store.set('mwin',MM.win);mDet()};
+$('mw').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;MM.w[k]=Math.max(0,+String(e.target.value).replace(',','.')||0);store.set('mw',JSON.stringify(MM.w));mSched()});
 
 function start(d){D=d;
   $('meta').textContent=`Fiyat tarihi: ${dt(d.dataDate)} · Hesaplama: ${d.updated.replace('T',' ').slice(0,16)} UTC · ${d.funds.length} emeklilik fonu · Kaynak: ${d.source}`;
