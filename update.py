@@ -195,8 +195,14 @@ def fund_row(f):
     prices = [p for _, p in pts]
     # Portföy sekmesi için günlük fiyat dosyası (satır bazlı: git farkları küçük kalır)
     os.makedirs(HIST, exist_ok=True)
-    with open(os.path.join(HIST, f"{f['code']}.csv"), "w", encoding="utf-8") as fh:
-        fh.write("".join(f"{d.isoformat()},{p:g}\n" for d, p in pts))
+    hp = os.path.join(HIST, f"{f['code']}.csv")
+    older = []
+    if os.path.exists(hp):  # 5 yıldan eski (geriye doğru doldurulmuş) satırları koru
+        first = pts[0][0].isoformat()
+        with open(hp, encoding="utf-8") as fh:
+            older = [ln for ln in fh if ln[:10] < first]
+    with open(hp, "w", encoding="utf-8") as fh:
+        fh.write("".join(older) + "".join(f"{d.isoformat()},{p:g}\n" for d, p in pts))
     end = dates[-1]
     row = {
         "code": f["code"],
