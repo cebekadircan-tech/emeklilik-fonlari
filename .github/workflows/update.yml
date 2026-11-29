@@ -1,0 +1,29 @@
+name: Fon verisini güncelle
+
+on:
+  schedule:
+    - cron: "17 10 * * 1-5"   # hafta içi 13:17 (Türkiye saati)
+  workflow_dispatch: {}        # Actions sekmesinden elle çalıştırma
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: pytefas kur
+        run: pip install "pytefas>=0.4"
+      - name: Metrikleri hesapla
+        run: python update.py
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || git commit -m "Fon verisi güncellendi $(date -u +%F)"
+          git push
