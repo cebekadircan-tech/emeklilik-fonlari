@@ -23,3 +23,13 @@ jobs:
       - run: pip install "pytefas>=0.4"
       - name: Geriye doldur (parça parça kaydeder)
         run: python backfill.py
+      - name: Para piyasası ve devlet katkısı endekslerini 10 yıla göre yenile
+        run: |
+          python market.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull -q --rebase origin main || true
+          python market.py
+          git add market.json
+          git diff --cached --quiet || git commit -m "Piyasa verisi 10 yıla göre yenilendi"
+          git push
