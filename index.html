@@ -50,6 +50,27 @@ tbody tr:not(.det){cursor:pointer}
 footer{color:var(--mute);font-size:13px}
 footer p{max-width:80ch}
 tr.det .in{position:sticky;left:12px;max-width:calc(100vw - 64px)}
+.tabs{display:flex;gap:6px;margin:18px 0 0;border-bottom:1px solid var(--line)}
+.tabs button{font:inherit;font-size:16px;background:none;border:0;color:var(--mute);padding:10px 16px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--sky);font-weight:600}
+h2{font-size:20px;font-weight:600;margin:28px 0 10px}
+.btn{font:inherit;font-size:15px;background:var(--sky);color:var(--bg);border:0;border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--sky);border:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 92px 44px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.prow input{width:100%;text-align:right}
+.prow .x{background:none;border:0;color:var(--pink);font-size:22px;min-height:44px;cursor:pointer}
+.pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.warn{color:var(--pink)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.tile{background:var(--bg2);border-radius:14px;padding:14px}
+.tile h3{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:600}
+.tile .big{display:flex;justify-content:space-between;gap:6px;font-size:14px;color:var(--mute)}
+.tile .big b{display:block;font-size:24px;color:var(--ink);font-weight:600}
+.tile .sm{font-size:13px;color:var(--mute);margin-top:8px}
+.tile.na{opacity:.55}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:6px}
+.leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ctrl{gap:12px}.ctrl label{flex:1 1 140px}.ctrl label:has(.seg){flex:1 1 100%}.seg button{padding:0 8px;font-size:14px}input[type=number]{width:100%}#q{width:100%}td.f{min-width:150px}}
 @media(prefers-reduced-motion:no-preference){tbody tr:not(.det){transition:background .15s}tbody tr:not(.det):hover td{background:#123a66}}
 </style>
@@ -59,6 +80,8 @@ tr.det .in{position:sticky;left:12px;max-width:calc(100vw - 64px)}
   <h1>BES fon karnesi</h1>
   <p class="sub" id="sub">Tüm emeklilik fonları. "Altın", "yabancı", "dolar" ya da "euro" yaz; o varlığı tutan fonları Sharpe, Sortino ve Calmar'a göre karşılaştır. Veriler her iş günü TEFAS fiyatlarından yeniden hesaplanır.</p>
 
+  <nav class="tabs" role="tablist"><button id="t-fon" role="tab" aria-selected="true">Fonlar</button><button id="t-port" role="tab" aria-selected="false">Portföyüm</button></nav>
+<section id="tab-fon">
   <div class="ctrl" role="group" aria-label="Filtreler">
     <label style="flex:1 1 100%">Ara — "altın", "yabancı", "dolar", "euro" yaz ya da fon kodu/adı<input id="q" type="search" placeholder="altın, yabancı, dolar, euro, AMZ…"></label>
     <label>Kategori<select id="cat"></select></label>
@@ -79,6 +102,30 @@ tr.det .in{position:sticky;left:12px;max-width:calc(100vw - 64px)}
     <p><b>Yöntem:</b> Günlük getiri = bugünkü fiyat / dünkü fiyat − 1. Yıllık ortalama getiri = ortalama × 252; standart sapma ve aşağı yönlü sapma × √252. Sharpe = (ortalama getiri − risksiz) / standart sapma. Sortino = (ortalama getiri − risksiz) / aşağı yönlü sapma. Calmar = yıllık bileşik getiri / |maksimum geri çekilme|. Sortino / Sharpe = oynaklık / aşağı yönlü sapma (faizden etkilenmez; 1,4 civarı nötr, üstü oynaklığın daha çok yukarı yönlü olduğunu gösterir). Varlık filtresi, TEFAS'taki güncel portföy dağılımına bakar: "Altın" seçip "Ağırlıklı" dersen portföyünün en az %50'si altın/kıymetli maden olan tüm fonlar (karma ve değişkenler dahil) gelir; "İçeren" dersen azıcık bile altın tutanlar gelir. Yabancı hisse ve döviz için de aynı. Dolar ve euro ayrımı portföy verisinde yok; bu ikisi fon adına göre ayrılır (adında dolar/euro geçenler). Ayrıca adında o varlık geçen fonlar da listeye girer (ör. fon sepeti teknoloji fonları yabancı fonları "yatırım fonu" kalemiyle tuttuğu için yüzdesi düşük görünebilir); bunlarda yüzdenin yanında * işareti olur. Dağılım verisi alınamazsa "ad" yazar. "Ortak" sıralama, üç metrikteki sıraların ortalamasıdır. Risksiz faiz önerisi, seçilen dönemde Para Piyasası emeklilik fonlarının yıllık bileşik getirilerinin medyanıdır; dilediğin gibi değiştirebilirsin. Kategoriler fon adından çıkarılır.</p>
     <p>Geçmiş performans geleceğin garantisi değildir; bu sayfa yatırım tavsiyesi değildir.</p>
   </footer>
+</section>
+<section id="tab-port" hidden>
+  <p class="sub">Fonları ve oranlarını seç; karışımın 1, 3 ve 5 yıllık Sharpe, Sortino ve Calmar değerleri anında hesaplanır. Oranlar başlangıçta yazdığın gibidir, sonra dengelenmez (al-tut): yükselen fonun payı zamanla büyür.</p>
+  <div class="ctrl">
+    <label style="flex:1 1 100%">Fon ekle<input id="padd" list="pfunds" placeholder="Kod ya da ad yaz, listeden seç (ör. AMZ)" autocomplete="off"></label>
+    <datalist id="pfunds"></datalist>
+  </div>
+  <div id="plist"></div>
+  <div class="pbar" id="pbar"></div>
+  <div id="pres"></div>
+  <div id="pmore" hidden>
+    <h2>Değer grafiği <span class="hint" id="pwinlbl"></span></h2>
+    <div class="seg" id="pwin" style="max-width:300px"><button data-v="1">1 yıl</button><button data-v="3">3 yıl</button><button data-v="5">5 yıl</button></div>
+    <div class="fig" id="pfig"><svg id="psvg" role="img" aria-label="Portföy değer grafiği"></svg></div>
+    <div class="leg" id="pleg"></div>
+    <h2>Portföy ve içindeki fonlar <span class="hint" id="pwinlbl2"></span></h2>
+    <div class="scroll"><table><thead><tr><th>Ad</th><th>Oran</th><th>Sharpe</th><th>Sortino</th><th>Sortino / Sharpe</th><th>Calmar</th><th>Yıllık bileşik</th><th>Oynaklık</th><th>Maks. düşüş</th></tr></thead><tbody id="pcomp"></tbody></table></div>
+    <h2>Paylaş</h2>
+    <div class="ctrl"><label style="flex:1 1 320px">Bu portföyün bağlantısı<input id="plink" readonly></label><button class="btn" id="pcopy">Kopyala</button></div>
+    <h2>Kayıtlı portföylerim</h2>
+    <div class="ctrl"><label style="flex:1 1 220px">Ad<input id="pname" placeholder="ör. Dengeli BES"></label><button class="btn" id="psave">Kaydet</button></div>
+    <div id="psaved"></div>
+  </div>
+</section>
 </main>
 <script>
 {
@@ -187,11 +234,151 @@ $('head').onclick=e=>{const th=e.target.closest('th');if(!th||th.dataset.k==='f'
   if((st.sortCol||st.by)===k&&k!=='avg')st.dir*=-1;else{st.dir=COLS.find(c=>c.k===k)?.low?1:-1}st.sortCol=k;render()};
 $('rows').onclick=e=>{const tr=e.target.closest('tr[data-c]');if(!tr)return;st.open=st.open===tr.dataset.c?null:tr.dataset.c;render()};
 
+/* ---------- Portföyüm sekmesi ---------- */
+const P={items:[],win:null,timer:null};
+const HC={};
+function hist(code){
+  if(!HC[code])HC[code]=fetch('hist/'+encodeURIComponent(code)+'.csv').then(r=>{if(!r.ok)throw new Error(code);return r.text()})
+    .then(t=>{const d=[],p=[];for(const l of t.trim().split('\n')){const i=l.indexOf(',');d.push(l.slice(0,i));p.push(+l.slice(i+1))}return{d,p}});
+  return HC[code]}
+const dayN=s=>Date.parse(s+'T00:00:00Z')/864e5;
+function lastIdx(a,x){let lo=0,hi=a.length-1,r=-1;while(lo<=hi){const m=(lo+hi)>>1;if(a[m]<=x){r=m;lo=m+1}else hi=m-1}return r}
+function yearsBack(end,y){const t=new Date(end+'T00:00:00Z'),m=t.getUTCMonth();t.setUTCFullYear(t.getUTCFullYear()-y);if(t.getUTCMonth()!==m)t.setUTCDate(0);return t.toISOString().slice(0,10)}
+/* Al-tut: V(t)=Σ w_i·P_i(t)/P_i(başlangıç). Yöntem update.py ile aynı. */
+function series(hs,ws,y,endO){
+  const end=endO||hs.reduce((m,h)=>h.d[h.d.length-1]<m?h.d[h.d.length-1]:m,'9999');
+  const S=yearsBack(end,y);let A='0000';
+  for(const h of hs){const j=lastIdx(h.d,S);let a;
+    if(j>=0)a=h.d[j];else{if((dayN(end)-dayN(h.d[0]))/(dayN(end)-dayN(S))<0.9)return null;a=h.d[0]}
+    if(a>A)A=a}
+  const base=hs.map(h=>h.p[lastIdx(h.d,A)]);
+  const set=new Set([A]);for(const h of hs)for(const d of h.d)if(d>A&&d<=end)set.add(d);
+  const dates=[...set].sort(),ptr=hs.map(h=>lastIdx(h.d,A)),v=[];
+  for(const d of dates){let s=0;hs.forEach((h,i)=>{while(ptr[i]+1<h.d.length&&h.d[ptr[i]+1]<=d)ptr[i]++;s+=ws[i]*h.p[ptr[i]]/base[i]});v.push(s)}
+  return{dates,v}}
+function metr(sr){
+  if(!sr||sr.v.length<21)return null;const v=sr.v,d=sr.dates,r=[];
+  for(let i=1;i<v.length;i++)r.push(v[i]/v[i-1]-1);
+  const n=r.length,mean=r.reduce((a,b)=>a+b,0)/n,vr=r.reduce((a,x)=>a+(x-mean)**2,0)/(n-1),down=Math.sqrt(r.reduce((a,x)=>a+(x<0?x*x:0),0)/n);
+  let pk=v[0],pi=0,mdd=0,f=0,t=0;v.forEach((x,i)=>{if(x>pk){pk=x;pi=i}const q=x/pk-1;if(q<mdd){mdd=q;t=i;f=pi}});
+  const yrs=(dayN(d[d.length-1])-dayN(d[0]))/365.25;
+  return{mu:mean*252,sd:Math.sqrt(vr)*Math.sqrt(252),dd:down*Math.sqrt(252),cagr:(v[v.length-1]/v[0])**(1/yrs)-1,mdd,mddFrom:d[f],mddTo:d[t],yrs,tot:v[v.length-1]/v[0]-1}}
+function rfFor(y){if(st.rfUser!=null)return st.rfUser;const w=String(y);
+  const a=D.funds.filter(f=>f.cat==='Para Piyasası'&&f.w[w]).map(f=>f.w[w].cagr).sort((x,z)=>x-z);return a.length?a[Math.floor(a.length/2)]:0}
+const ratios=(m,y)=>{const r=rfFor(y);return{sh:(m.mu-r)/m.sd,so:(m.mu-r)/m.dd,ca:m.mdd<0?m.cagr/-m.mdd:null,k:m.sd/m.dd}};
+const fname=c=>{const f=D.funds.find(x=>x.code===c);return f?short(f.name):c};
+function norm(items){const t=items.reduce((a,x)=>a+(+x[1]||0),0);return t>0?items.map(x=>(+x[1]||0)/t):null}
+async function calc(items){
+  const ok=items.filter(x=>+x[1]>0);if(!ok.length)return null;
+  const hs=await Promise.all(ok.map(x=>hist(x[0]))),ws=norm(ok),out={};
+  for(const y of[1,3,5]){const sr=series(hs,ws,y);out[y]=sr?{sr,m:metr(sr)}:null}
+  return{ok,hs,ws,out}}
+
+function pTotal(){return P.items.reduce((a,x)=>a+(+x[1]||0),0)}
+function pRows(){
+  $('plist').innerHTML=P.items.length?P.items.map((x,i)=>`<div class="prow"><div><span class="code">${esc(x[0])}</span><span class="nm">${esc(fname(x[0]))}</span></div>
+    <label style="display:block"><input type="number" min="0" max="100" step="1" inputmode="decimal" data-i="${i}" value="${esc(x[1])}" aria-label="${esc(x[0])} oranı (%)"></label>
+    <button class="x" data-del="${i}" aria-label="${esc(x[0])} kaldır">×</button></div>`).join(''):'<p class="hint">Henüz fon eklemedin. Yukarıdaki kutuya fon kodu ya da adı yaz.</p>';
+  pBar()}
+function pBar(){const t=pTotal();
+  $('pbar').innerHTML=P.items.length?`<span>Toplam: <b class="${Math.abs(t-100)>0.01?'warn':''}">%${num(t,0)}</b>${Math.abs(t-100)>0.01&&t>0?' <span class="hint">(100 değilse oranlar orantılı ölçeklenir)</span>':''}</span>
+    <button class="btn ghost" id="peq">Eşit dağıt</button><button class="btn ghost" id="pclr">Temizle</button>`:''}
+function pSchedule(){clearTimeout(P.timer);P.timer=setTimeout(pRun,250);pHash()}
+function pHash(){const s=P.items.filter(x=>+x[1]>0).map(x=>x[0]+':'+(+x[1])).join(',');
+  const h=s?'#p='+s:'#portfoy';try{history.replaceState(null,'',h)}catch(e){location.hash=h}
+  $('plink').value=location.origin+location.pathname+(s?'#p='+s:'')}
+
+const tile=(y,o)=>{if(!o||!o.m)return`<div class="tile na"><h3>${y} yıl</h3><div class="sm">Veri yetersiz: seçili fonlardan en az biri ${y} yıllık geçmişe sahip değil.</div></div>`;
+  const m=o.m,q=ratios(m,y);
+  return`<div class="tile"><h3>${y} yıl <span class="hint">(${dt(o.sr.dates[0])} – ${dt(o.sr.dates[o.sr.dates.length-1])})</span></h3>
+  <div class="big"><span>Sharpe<b>${num(q.sh)}</b></span><span>Sortino<b>${num(q.so)}</b></span><span>Calmar<b>${num(q.ca)}</b></span></div>
+  <div class="sm">Yıllık bileşik ${pct(m.cagr)} · Oynaklık ${pct(m.sd)} · Maks. düşüş <span class="neg">${pct(m.mdd)}</span> · Sortino/Sharpe ${num(q.k)}x · Risksiz ${pct(rfFor(y))}</div></div>`};
+
+async function pRun(){
+  const t=pTotal();
+  if(!P.items.length||t<=0){$('pres').innerHTML='';$('pmore').hidden=!P.items.length;pSaved();return}
+  $('pres').innerHTML='<p class="hint">Hesaplanıyor…</p>';
+  let R;try{R=await calc(P.items)}catch(e){$('pres').innerHTML=`<p class="warn">Fiyat verisi yüklenemedi (${esc(e.message)}). Biraz sonra yeniden dene.</p>`;return}
+  if(!R)return;
+  $('pres').innerHTML=`<div class="tiles">${[1,3,5].map(y=>tile(y,R.out[y])).join('')}</div>`;
+  const avail=[5,3,1].filter(y=>R.out[y]&&R.out[y].m);
+  if(!P.win||!avail.includes(P.win))P.win=avail[0]||1;
+  for(const b of $('pwin').children){b.setAttribute('aria-pressed',+b.dataset.v===P.win);b.disabled=!avail.includes(+b.dataset.v)}
+  $('pmore').hidden=false;$('pwinlbl').textContent=$('pwinlbl2').textContent=`· ${P.win} yıl, başlangıç = 100`;
+  pChart(R);pComp(R);pSaved()}
+
+const COL=['#8fd3ff','#ffd166','#7bd389','#c3a6ff','#ff9f68','#6ee7e7','#f9a8d4','#b5c99a'];
+function pChart(R){
+  const o=R.out[P.win];const s=$('psvg');if(!o)return;
+  const lines=[{n:'Portföy',v:o.sr.v.map(x=>x/o.sr.v[0]*100),d:o.sr.dates,w:3,c:'#ffffff'}];
+  R.ok.forEach((x,i)=>{const sr=series([R.hs[i]],[1],P.win,o.sr.dates[o.sr.dates.length-1]);if(sr)lines.push({n:x[0],v:sr.v.map(z=>z/sr.v[0]*100),d:sr.dates,w:1.5,c:COL[i%COL.length]})});
+  const t0=dayN(o.sr.dates[0]),t1=dayN(o.sr.dates[o.sr.dates.length-1]);
+  let lo=Infinity,hi=-Infinity;lines.forEach(l=>l.v.forEach(x=>{if(x<lo)lo=x;if(x>hi)hi=x}));
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight,pl=44,pr=10,pt=10,pb=26,narrow=W<520;
+    const X=d=>pl+(dayN(d)-t0)/(t1-t0||1)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo||1)*(H-pt-pb);
+    const ticks=[];const st0=Math.pow(10,Math.floor(Math.log10((hi-lo)/4||1)));let step=st0;while((hi-lo)/step>5)step*=2;
+    for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)ticks.push(v);
+    let g=ticks.map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#22476f"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#a9c1da">${Math.round(v)}</text>`).join('');
+    g+=`<text x="${pl}" y="${H-6}" font-size="11" fill="#a9c1da">${dt(o.sr.dates[0])}</text><text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="11" fill="#a9c1da">${dt(o.sr.dates[o.sr.dates.length-1])}</text>`;
+    for(const l of lines.slice(1).concat(lines[0])){const step2=narrow?Math.ceil(l.d.length/300):1;let p='';for(let i=0;i<l.d.length;i+=step2)p+=(p?'L':'M')+X(l.d[i]).toFixed(1)+','+Y(l.v[i]).toFixed(1);
+      p+='L'+X(l.d[l.d.length-1]).toFixed(1)+','+Y(l.v[l.v.length-1]).toFixed(1);g+=`<path d="${p}" fill="none" stroke="${l.c}" stroke-width="${l.w}" stroke-linejoin="round" opacity="${l.w>2?1:.75}"/>`}
+    s.innerHTML=g};
+  if(P.ro)P.ro.disconnect();P.ro=new ResizeObserver(draw);P.ro.observe(s);draw();
+  $('pleg').innerHTML=lines.map(l=>`<span><i style="background:${l.c};height:${l.w}px"></i>${esc(l.n)} ${num(l.v[l.v.length-1],0)}</span>`).join('')}
+function pComp(R){
+  const y=P.win,o=R.out[y];const rows=[];
+  const row=(n,w,m,b)=>{if(!m)return`<tr><td class="f">${n}</td><td>${w}</td><td colspan="7">bu dönem için veri yetersiz</td></tr>`;const q=ratios(m,y);
+    return`<tr${b?' class="top"':''}><td class="f">${n}</td><td>${w}</td><td>${num(q.sh)}</td><td>${num(q.so)}</td><td>${num(q.k)}x</td><td>${num(q.ca)}</td><td class="${m.cagr<0?'neg':''}">${pct(m.cagr)}</td><td>${pct(m.sd)}</td><td class="neg">${pct(m.mdd)}</td></tr>`};
+  rows.push(row('<b>Portföy</b>','%100',o&&o.m,1));
+  R.ok.forEach((x,i)=>{const sr=o?series([R.hs[i]],[1],y,o.sr.dates[o.sr.dates.length-1]):null;rows.push(row(`<span class="code">${esc(x[0])}</span><span class="nm">${esc(fname(x[0]))}</span>`,'%'+num(R.ws[i]*100,0),metr(sr)))});
+  $('pcomp').innerHTML=rows.join('')}
+
+function savedList(){try{return JSON.parse(localStorage.getItem('bes.saved')||'[]')}catch(e){return[]}}
+function savedSet(a){try{localStorage.setItem('bes.saved',JSON.stringify(a))}catch(e){}}
+async function pSaved(){
+  const L=savedList();const el=$('psaved');
+  if(!L.length){el.innerHTML='<p class="hint">Kayıtlı portföy yok. Ad verip "Kaydet"e bas; sonra burada yan yana karşılaştırılır. (Kayıtlar bu tarayıcıda tutulur.)</p>';return}
+  const y=P.win||3;
+  el.innerHTML='<p class="hint">Hesaplanıyor…</p>';
+  const cur=P.items.filter(x=>+x[1]>0).length?[{name:'Şu anki portföy',items:P.items,cur:1}]:[];
+  const all=cur.concat(L);
+  const res=await Promise.all(all.map(p=>calc(p.items).catch(()=>null)));
+  el.innerHTML=`<div class="scroll"><table><thead><tr><th>Portföy (${y} yıl)</th><th>Sharpe</th><th>Sortino</th><th>Calmar</th><th>Yıllık bileşik</th><th>Maks. düşüş</th><th></th></tr></thead><tbody>${all.map((p,i)=>{
+    const o=res[i]&&res[i].out[y],m=o&&o.m;const q=m&&ratios(m,y);const desc=p.items.filter(x=>+x[1]>0).map(x=>esc(x[0])+' %'+(+x[1])).join(', ');
+    const act=p.cur?'':`<button class="btn ghost" data-open="${i-cur.length}">Aç</button> <button class="btn ghost" data-rm="${i-cur.length}">Sil</button>`;
+    return`<tr${p.cur?' class="top"':''}><td class="f"><b>${esc(p.name)}</b><span class="nm">${desc}</span></td>${m?`<td>${num(q.sh)}</td><td>${num(q.so)}</td><td>${num(q.ca)}</td><td>${pct(m.cagr)}</td><td class="neg">${pct(m.mdd)}</td>`:'<td colspan="5">veri yetersiz</td>'}<td>${act}</td></tr>`}).join('')}</tbody></table></div>`}
+
+function pAdd(code){code=code.trim().toUpperCase();const c=(code.match(/^[A-Z0-9]{3}/)||[''])[0];
+  if(!D.funds.some(f=>f.code===c)||P.items.some(x=>x[0]===c))return false;
+  P.items.push([c,P.items.length?0:100]);pRows();pSchedule();return true}
+function tab(t){const port=t==='port';$('tab-fon').hidden=port;$('tab-port').hidden=!port;
+  $('t-fon').setAttribute('aria-selected',!port);$('t-port').setAttribute('aria-selected',port);
+  if(port){pHash();if(!P.items.length)pRun()}else{try{history.replaceState(null,'',location.pathname)}catch(e){}}}
+$('t-fon').onclick=()=>tab('fon');$('t-port').onclick=()=>tab('port');
+$('padd').addEventListener('change',e=>{if(pAdd(e.target.value))e.target.value=''});
+$('padd').addEventListener('keydown',e=>{if(e.key==='Enter'&&pAdd(e.target.value))e.target.value=''});
+$('plist').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;P.items[+i][1]=e.target.value===''?0:+String(e.target.value).replace(',','.');pBar();pSchedule()});
+$('plist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;P.items.splice(+b.dataset.del,1);pRows();pSchedule()});
+$('pbar').addEventListener('click',e=>{if(e.target.id==='peq'){const n=P.items.length;P.items.forEach((x,i)=>x[1]=Math.floor(100/n)+(i<100%n?1:0));pRows();pSchedule()}
+  if(e.target.id==='pclr'){P.items=[];pRows();pSchedule()}});
+$('pwin').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;P.win=+b.dataset.v;pRun()};
+$('pcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('plink').value);$('pcopy').textContent='Kopyalandı'}catch(e){$('plink').select();$('pcopy').textContent='Seçildi, kopyala'}setTimeout(()=>$('pcopy').textContent='Kopyala',2000)};
+$('psave').onclick=()=>{const items=P.items.filter(x=>+x[1]>0);if(!items.length)return;const name=$('pname').value.trim()||('Portföy '+(savedList().length+1));
+  const L=savedList().filter(p=>p.name!==name);L.push({name,items:items.map(x=>[x[0],+x[1]])});savedSet(L);$('pname').value='';pSaved()};
+$('psaved').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),r=e.target.closest('[data-rm]');const L=savedList();
+  if(o){P.items=L[+o.dataset.open].items.map(x=>[x[0],x[1]]);pRows();pSchedule();scrollTo({top:0,behavior:'smooth'})}
+  if(r){L.splice(+r.dataset.rm,1);savedSet(L);pSaved()}});
+function pInit(){
+  $('pfunds').innerHTML=D.funds.map(f=>`<option value="${esc(f.code)} · ${esc(short(f.name))}"></option>`).join('');
+  const m=location.hash.match(/^#p=(.+)$/);
+  if(m){P.items=decodeURIComponent(m[1]).split(',').map(s=>s.split(':')).filter(x=>D.funds.some(f=>f.code===x[0])).map(x=>[x[0],+x[1]||0]);tab('port');pRows();pRun()}
+  else{pRows();if(location.hash==='#portfoy')tab('port')}}
+
 function start(d){D=d;
   $('meta').textContent=`Fiyat tarihi: ${dt(d.dataDate)} · Hesaplama: ${d.updated.replace('T',' ').slice(0,16)} UTC · ${d.funds.length} emeklilik fonu · Kaynak: ${d.source}`;
-  fillSelects();render()}
+  fillSelects();render();pInit()}
 if(window.DATA)start(window.DATA);
-else fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>{$('rows').innerHTML='<tr><td class="empty" colspan="${CS.length}">Veri yüklenemedi. Biraz sonra yeniden dene.</td></tr>'});
+else fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(start).catch(()=>{$('rows').innerHTML='<tr><td class="empty" colspan="10">Veri yüklenemedi. Biraz sonra yeniden dene.</td></tr>'});
 }
 </script>
 </body>

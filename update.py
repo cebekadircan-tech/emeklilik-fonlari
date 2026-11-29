@@ -16,6 +16,7 @@ from datetime import date, datetime, timezone
 
 API = os.environ.get("FON_API", "https://ofzorbaci.github.io/tefas-fon-api/funds")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
+HIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "hist")
 DAYS = 252               # yıllık işlem günü (formüllerdeki 252)
 WINDOWS = (1, 3, 5)      # yıl
 COVER = 0.9              # pencerenin en az %90'ı veriyle dolu olmalı
@@ -192,6 +193,10 @@ def fund_row(f):
         return None
     dates = [d for d, _ in pts]
     prices = [p for _, p in pts]
+    # Portföy sekmesi için günlük fiyat dosyası (satır bazlı: git farkları küçük kalır)
+    os.makedirs(HIST, exist_ok=True)
+    with open(os.path.join(HIST, f"{f['code']}.csv"), "w", encoding="utf-8") as fh:
+        fh.write("".join(f"{d.isoformat()},{p:g}\n" for d, p in pts))
     end = dates[-1]
     row = {
         "code": f["code"],
