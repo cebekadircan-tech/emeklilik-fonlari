@@ -99,6 +99,7 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
   <div class="ctrl" role="group" aria-label="Filtreler">
     <label style="flex:1 1 100%">Ara — "altın", "yabancı", "dolar", "euro" yaz ya da fon kodu/adı<input id="q" type="search" placeholder="altın, yabancı, dolar, euro, AMZ…"></label>
     <label>Kategori<select id="cat"></select></label>
+    <label>Para birimi<div class="seg ccy" id="ccy"><button data-v="tl">TL</button><button data-v="usd">Dolar</button></div></label>
     <label>Dönem<div class="seg" id="win"><button data-v="1">1 yıl</button><button data-v="3">3 yıl</button><button data-v="5">5 yıl</button></div></label>
     <label>Sıralama<div class="seg" id="by"><button data-v="avg">Ortak</button><button data-v="sharpe">Sharpe</button><button data-v="sortino">Sortino</button><button data-v="calmar">Calmar</button></div></label>
     <label>Risksiz faiz (%)<input id="rf" type="number" step="0.5" inputmode="decimal"><span class="hint" id="rfh"></span></label>
@@ -113,13 +114,14 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
 
   <footer>
     <p id="meta"></p>
-    <p><b>Yöntem:</b> Günlük getiri = bugünkü fiyat / dünkü fiyat − 1. Yıllık ortalama getiri = ortalama × 252; standart sapma ve aşağı yönlü sapma × √252. Sharpe = (ortalama getiri − risksiz) / standart sapma. Sortino = (ortalama getiri − risksiz) / aşağı yönlü sapma. Calmar = yıllık bileşik getiri / |maksimum geri çekilme|. Sortino / Sharpe = oynaklık / aşağı yönlü sapma (faizden etkilenmez; 1,4 civarı nötr, üstü oynaklığın daha çok yukarı yönlü olduğunu gösterir). Varlık filtresi, TEFAS'taki güncel portföy dağılımına bakar: "Altın" seçip "Ağırlıklı" dersen portföyünün en az %50'si altın/kıymetli maden olan tüm fonlar (karma ve değişkenler dahil) gelir; "İçeren" dersen azıcık bile altın tutanlar gelir. Yabancı hisse ve döviz için de aynı. Dolar ve euro ayrımı portföy verisinde yok; bu ikisi fon adına göre ayrılır (adında dolar/euro geçenler). Ayrıca adında o varlık geçen fonlar da listeye girer (ör. fon sepeti teknoloji fonları yabancı fonları "yatırım fonu" kalemiyle tuttuğu için yüzdesi düşük görünebilir); bunlarda yüzdenin yanında * işareti olur. Dağılım verisi alınamazsa "ad" yazar. "Ortak" sıralama, üç metrikteki sıraların ortalamasıdır. Risksiz faiz önerisi, seçilen dönemde Para Piyasası emeklilik fonlarının yıllık bileşik getirilerinin medyanıdır; dilediğin gibi değiştirebilirsin. Kategoriler fon adından çıkarılır.</p>
+    <p><b>Yöntem:</b> Günlük getiri = bugünkü fiyat / dünkü fiyat − 1. Yıllık ortalama getiri = ortalama × 252; standart sapma ve aşağı yönlü sapma × √252. Sharpe = (ortalama getiri − risksiz) / standart sapma. Sortino = (ortalama getiri − risksiz) / aşağı yönlü sapma. Calmar = yıllık bileşik getiri / |maksimum geri çekilme|. Sortino / Sharpe = oynaklık / aşağı yönlü sapma (faizden etkilenmez; 1,4 civarı nötr, üstü oynaklığın daha çok yukarı yönlü olduğunu gösterir). Varlık filtresi, TEFAS'taki güncel portföy dağılımına bakar: "Altın" seçip "Ağırlıklı" dersen portföyünün en az %50'si altın/kıymetli maden olan tüm fonlar (karma ve değişkenler dahil) gelir; "İçeren" dersen azıcık bile altın tutanlar gelir. Yabancı hisse ve döviz için de aynı. Dolar ve euro ayrımı portföy verisinde yok; bu ikisi fon adına göre ayrılır (adında dolar/euro geçenler). Ayrıca adında o varlık geçen fonlar da listeye girer (ör. fon sepeti teknoloji fonları yabancı fonları "yatırım fonu" kalemiyle tuttuğu için yüzdesi düşük görünebilir); bunlarda yüzdenin yanında * işareti olur. Dağılım verisi alınamazsa "ad" yazar. "Ortak" sıralama, üç metrikteki sıraların ortalamasıdır. Risksiz faiz önerisi, seçilen dönemde Para Piyasası emeklilik fonlarının yıllık bileşik getirilerinin medyanıdır; dilediğin gibi değiştirebilirsin. Kategoriler fon adından çıkarılır. <b>Dolar bazında:</b> Her günün fon fiyatı o günün USD/TRY kuruna bölünür, bütün oranlar bu dolar fiyatlarıyla aynı formüllerle hesaplanır; risksiz faiz önerisi %3,96'dır (ABD kısa vadeli faizi, Prof. Özgür Demirtaş'ın VOO tablosundaki değer). Bu görünümde Sharpe eşikleri (0–0,4 vasat, 0,4–1 iyi, 1–2 çok iyi, yıllarca 2'nin üstü dikkat) anlamlıdır; TL bazında ise risksiz faiz çok yüksek olduğu için oranlar çoğunlukla eksi çıkar.</p>
     <p>Geçmiş performans geleceğin garantisi değildir; bu sayfa yatırım tavsiyesi değildir.</p>
   </footer>
 </section>
 <section id="tab-port" hidden>
   <p class="sub">Fonları ve oranlarını seç; karışımın 1, 3 ve 5 yıllık Sharpe, Sortino ve Calmar değerleri anında hesaplanır. Oranlar başlangıçta yazdığın gibidir, sonra dengelenmez (al-tut): yükselen fonun payı zamanla büyür.</p>
   <div class="ctrl">
+    <label>Para birimi<div class="seg ccy" id="pccy"><button data-v="tl">TL</button><button data-v="usd">Dolar</button></div></label>
     <label style="flex:1 1 100%">Fon ekle<input id="padd" list="pfunds" placeholder="Kod ya da ad yaz, listeden seç (ör. AMZ)" autocomplete="off"></label>
     <datalist id="pfunds"></datalist>
   </div>
@@ -243,7 +245,7 @@ const num=(x,d=2)=>x==null||!isFinite(x)?'–':x.toLocaleString('tr-TR',{minimum
 const dt=s=>s?s.split('-').reverse().join('.'):'–';
 const store={get(k,d){try{return localStorage.getItem('bes.'+k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem('bes.'+k,v)}catch(e){}}};
 
-let D=null,st={cat:store.get('cat2','Tümü'),win:store.get('win','3'),by:store.get('by','avg'),rfUser:null,asset:'',thr:50,co:'all',oks:'all',q:'',sortCol:null,dir:-1,open:null};
+let D=null,st={ccy:store.get('ccy','tl'),cat:store.get('cat2','Tümü'),win:store.get('win','3'),by:store.get('by','avg'),rfUser:null,asset:'',thr:50,co:'all',oks:'all',q:'',sortCol:null,dir:-1,open:null};
 const COLS=[
  {k:'f',t:'Fon'},{k:'ap',t:'Varlık %',a:1},
  {k:'sharpe',t:'Sharpe',m:1},{k:'sortino',t:'Sortino',m:1},{k:'ratio',t:'Sortino / Sharpe',x:1},{k:'calmar',t:'Calmar',m:1},
@@ -260,7 +262,9 @@ function assetPct(f){const a=st.asset;const g=f.g,nm=up(f.name);
 const nameHit=f=>RX[st.asset].test(up(f.name));
 function assetOk(f){return assetPct(f)>=st.thr||(st.asset!=='dolar'&&st.asset!=='euro'&&nameHit(f))}
 const TRN={stock:'Hisse',foreign_stock:'Yabancı hisse',government_bond:'Devlet tahvili',repo:'Repo',reverse_repo:'Ters repo',eurobond:'Eurobond',precious_metals:'Kıymetli maden',gold:'Altın',deposit:'Mevduat',fx_deposit:'Döviz mevduat',participation_account:'Katılım hesabı',lease_certificate:'Kira sertifikası',fund_participation:'Fon katılma payı',foreign_etf:'Yabancı BYF',private_sector_bond:'Özel sektör tahvili',treasury_bill:'Hazine bonosu'};
-function rfSuggest(){
+const USDRF=0.0396; /* dolar bazında risksiz faiz: Prof. Demirtaş'ın VOO tablosundaki gibi %3,96 */
+const W=f=>st.ccy==='usd'?(f.wu||{}):f.w;
+function rfSuggest(){if(st.ccy==='usd')return USDRF;
   const v=D.funds.filter(f=>f.cat==='Para Piyasası'&&f.w[st.win]).map(f=>f.w[st.win].cagr).sort((a,b)=>a-b);
   return v.length?v[Math.floor(v.length/2)]:null;
 }
@@ -268,9 +272,9 @@ function rf(){return st.rfUser!=null?st.rfUser:(rfSuggest()??0)}
 
 function list(){
   const r=rf(),q=st.q.trim().toLocaleUpperCase('tr-TR');
-  let L=D.funds.filter(f=>f.w[st.win]&&(st.cat==='Tümü'||f.cat===st.cat)&&(!st.asset||assetOk(f))&&(st.co==='all'||f.co===st.co)
+  let L=D.funds.filter(f=>W(f)[st.win]&&(st.cat==='Tümü'||f.cat===st.cat)&&(!st.asset||assetOk(f))&&(st.co==='all'||f.co===st.co)
     &&(st.oks==='all'||(st.oks==='only'?f.oks:!f.oks))&&(!q||f.code.includes(q)||f.name.toLocaleUpperCase('tr-TR').includes(q)))
-   .map(f=>{const w=f.w[st.win];return{f,w,sharpe:(w.mu-r)/w.sd,sortino:(w.mu-r)/w.dd,calmar:w.mdd<0?w.cagr/-w.mdd:null,ratio:w.sd/w.dd,ap:st.asset?assetPct(f):null,cagr:w.cagr,sd:w.sd,mdd:w.mdd,cur:f.cur}});
+   .map(f=>{const w=W(f)[st.win];return{f,w,sharpe:(w.mu-r)/w.sd,sortino:(w.mu-r)/w.dd,calmar:w.mdd<0?w.cagr/-w.mdd:null,ratio:w.sd/w.dd,ap:st.asset?assetPct(f):null,cagr:w.cagr,sd:w.sd,mdd:w.mdd,cur:st.ccy==='usd'?f.curU:f.cur}});
   for(const k of['sharpe','sortino','calmar']){
     const s=[...L].sort((a,b)=>(b[k]??-1e9)-(a[k]??-1e9));s.forEach((x,i)=>x['r_'+k]=i+1);
     const n=s.length;s.forEach((x,i)=>x['p_'+k]=n>1?1-i/(n-1):1);
@@ -287,13 +291,14 @@ function render(){
   const sug=rfSuggest();
   $('rf').placeholder=sug!=null?num(sug*100,1):'0';
   if(st.rfUser==null)$('rf').value='';
-  $('rfh').textContent=st.rfUser!=null?'elle girildi':(sug!=null?'öneri: PP fonları medyanı':'öneri yok, 0 alındı');
+  $('rfh').textContent=st.rfUser!=null?'elle girildi':st.ccy==='usd'?'öneri: %3,96 (ABD faizi)':(sug!=null?'öneri: PP fonları medyanı':'öneri yok, 0 alındı');
+  for(const g of['ccy','pccy'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===st.ccy);
   const L=list(),col=st.sortCol||st.by;
   const CS=COLS.filter(c=>!c.a||st.asset);
   $('head').innerHTML=CS.map(c=>`<th data-k="${c.k}"${(c.k===col)?' aria-sort="'+(col==='avg'||st.dir<0?'descending':'ascending')+'"':''}>${c.k==='ap'?esc(AL[st.asset])+' %':c.t}</th>`).join('');
   if(!L.length){$('rows').innerHTML=`<tr><td colspan="${CS.length}" class="empty">Bu filtrede, seçilen dönemi kapsayacak kadar geçmişi olan fon yok. Daha kısa bir dönem dene.</td></tr>`;$('sum').innerHTML='';return}
   const best=k=>L.reduce((a,b)=>(b[k]??-1e9)>(a[k]??-1e9)?b:a);
-  $('sum').innerHTML=`<div><b>${L.length}</b> <span>fon · ${esc(st.cat)} · ${st.win} yıl · risksiz ${pct(rf())}</span></div>`+
+  $('sum').innerHTML=`<div><b>${L.length}</b> <span>fon · ${esc(st.cat)} · ${st.win} yıl · ${st.ccy==='usd'?'dolar bazında':'TL bazında'} · risksiz ${pct(rf(),st.ccy==='usd'?2:1)}</span></div>`+
    ['sharpe','sortino','calmar'].map(k=>{const x=best(k);return`<div><span>En iyi ${k[0].toUpperCase()+k.slice(1)}:</span> <b style="font-size:18px">${esc(x.f.code)}</b> <span>${num(x[k])}</span></div>`}).join('');
   $('rows').innerHTML=L.map((x,i)=>{
     const f=x.f,w=x.w;
@@ -316,7 +321,7 @@ function render(){
 function short(n){return n.replace(/ EMEKLİLİK YATIRIM FONU$/,'').replace(/ A\.Ş\./,'').replace(/YAŞAM VE EMEKLİLİK|EMEKLİLİK VE HAYAT|HAYAT VE EMEKLİLİK|EMEKLİLİK/,'').replace(/\s+/g,' ').trim()}
 
 function fillSelects(){
-  const cats={};D.funds.forEach(f=>{if(f.w[st.win])cats[f.cat]=(cats[f.cat]||0)+1});
+  const cats={};D.funds.forEach(f=>{if(W(f)[st.win])cats[f.cat]=(cats[f.cat]||0)+1});
   const names=Object.keys(cats).sort((a,b)=>a.localeCompare(b,'tr'));
   if(st.cat!=='Tümü'&&!cats[st.cat])st.cat=names.includes('Değişken')?'Değişken':(names[0]||'Tümü');
   $('cat').innerHTML=`<option value="Tümü">Tümü</option>`+names.map(c=>`<option value="${esc(c)}">${esc(c)} (${cats[c]})</option>`).join('');
@@ -335,6 +340,9 @@ $('q').oninput=e=>{const v=up(e.target.value.trim());
   const K={'ALTIN':'altin','YABANCI':'yabanci','YABANCI HİSSE':'yabanci','DÖVİZ':'doviz','DOVIZ':'doviz','DOLAR':'dolar','USD':'dolar','EURO':'euro','AVRO':'euro'};
   if(K[v]){st.asset=K[v];$('asset').value=st.asset;st.q='';e.target.value='';if(st.cat!=='Tümü'){st.cat='Tümü';$('cat').value='Tümü'}}else st.q=e.target.value;render()};
 $('rf').oninput=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));st.rfUser=isNaN(v)?null:v/100;render()};
+function setCcy(v){if(v===st.ccy)return;st.ccy=v;store.set('ccy',v);st.rfUser=null;st.open=null;fillSelects();render();if(!$('tab-port').hidden)pRun()}
+$('ccy').onclick=e=>{const b=e.target.closest('button');if(b)setCcy(b.dataset.v)};
+$('pccy').onclick=e=>{const b=e.target.closest('button');if(b)setCcy(b.dataset.v)};
 $('win').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.win=b.dataset.v;store.set('win',st.win);st.rfUser=null;fillSelects();render()};
 $('by').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.by=b.dataset.v;st.sortCol=null;st.dir=-1;store.set('by',st.by);render()};
 $('head').onclick=e=>{const th=e.target.closest('th');if(!th||th.dataset.k==='f')return;const k=th.dataset.k;
@@ -372,12 +380,20 @@ function metr(sr){
   return{mu:mean*252,sd:Math.sqrt(vr)*Math.sqrt(252),dd:down*Math.sqrt(252),cagr:(v[v.length-1]/v[0])**(1/yrs)-1,mdd,mddFrom:d[f],mddTo:d[t],yrs,tot:v[v.length-1]/v[0]-1}}
 function rfFor(y){if(st.rfUser!=null)return st.rfUser;const w=String(y);
   const a=D.funds.filter(f=>f.cat==='Para Piyasası'&&f.w[w]).map(f=>f.w[w].cagr).sort((x,z)=>x-z);return a.length?a[Math.floor(a.length/2)]:0}
-const ratios=(m,y)=>{const r=rfFor(y);return{sh:(m.mu-r)/m.sd,so:(m.mu-r)/m.dd,ca:m.mdd<0?m.cagr/-m.mdd:null,k:m.sd/m.dd}};
+const ratios=(m,y)=>{const r=rfP(y);return{sh:(m.mu-r)/m.sd,so:(m.mu-r)/m.dd,ca:m.mdd<0?m.cagr/-m.mdd:null,k:m.sd/m.dd}};
 const fname=c=>{const f=D.funds.find(x=>x.code===c);return f?short(f.name):c};
 function norm(items){const t=items.reduce((a,x)=>a+(+x[1]||0),0);return t>0?items.map(x=>(+x[1]||0)/t):null}
+const HU={};
+async function getM(){if(!C.M)C.M=await fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('market.json');return r.json()});return C.M}
+/* dolar bazında: her günün fiyatı o günün (ya da öncesindeki son) USD/TRY kuruna bölünür */
+function histC(code){if(st.ccy!=='usd')return hist(code);
+  if(!HU[code])HU[code]=Promise.all([hist(code),getM()]).then(([h,M])=>{const u=toS(M.usd),d=[],p=[];
+    h.d.forEach((x,i)=>{const j=lastIdx(u.d,x);if(j>=0){d.push(x);p.push(h.p[i]/u.p[j])}});return{d,p}});
+  return HU[code]}
+function rfP(y){if(st.ccy==='usd')return st.rfUser!=null?st.rfUser:USDRF;return rfFor(y)}
 async function calc(items){
   const ok=items.filter(x=>+x[1]>0);if(!ok.length)return null;
-  const hs=await Promise.all(ok.map(x=>hist(x[0]))),ws=norm(ok),out={};
+  const hs=await Promise.all(ok.map(x=>histC(x[0]))),ws=norm(ok),out={};
   for(const y of[1,3,5]){const sr=series(hs,ws,y);out[y]=sr?{sr,m:metr(sr)}:null}
   return{ok,hs,ws,out}}
 
@@ -399,7 +415,7 @@ const tile=(y,o)=>{if(!o||!o.m)return`<div class="tile na"><h3>${y} yıl</h3><di
   const m=o.m,q=ratios(m,y);
   return`<div class="tile"><h3>${y} yıl <span class="hint">(${dt(o.sr.dates[0])} – ${dt(o.sr.dates[o.sr.dates.length-1])})</span></h3>
   <div class="big"><span>Sharpe<b>${num(q.sh)}</b></span><span>Sortino<b>${num(q.so)}</b></span><span>Calmar<b>${num(q.ca)}</b></span></div>
-  <div class="sm">Yıllık bileşik ${pct(m.cagr)} · Oynaklık ${pct(m.sd)} · Maks. düşüş <span class="neg">${pct(m.mdd)}</span> · Sortino/Sharpe ${num(q.k)}x · Risksiz ${pct(rfFor(y))}</div></div>`};
+  <div class="sm">Yıllık bileşik ${pct(m.cagr)} · Oynaklık ${pct(m.sd)} · Maks. düşüş <span class="neg">${pct(m.mdd)}</span> · Sortino/Sharpe ${num(q.k)}x · Risksiz ${pct(rfP(y),st.ccy==='usd'?2:1)}${st.ccy==='usd'?' · dolar bazında':''}</div></div>`};
 
 async function pRun(){
   const t=pTotal();

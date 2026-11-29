@@ -180,6 +180,60 @@ def metrics(dates, prices):
     }
 
 
+# --- Dolar bazında metrikler (fiyat / USDTRY), Fonlar sekmesindeki "Dolar" görünümü için ---
+def usd_rate():
+    """market.json'daki USD/TRY serisi: (tarihler, kurlar)"""
+    try:
+        with open(os.path.join(os.path.dirname(OUT), "market.json"), encoding="utf-8") as fh:
+            u = json.load(fh).get("usd") or []
+    except Exception:  # noqa: BLE001
+        return None
+    return ([d for d, _ in u], [float(v) for _, v in u]) if u else None
+
+
+def add_usd(rows):
+    """Her fon için hist/*.csv fiyatlarını dolara çevirip 1/3/5 yıllık metrikleri r["wu"] içine yazar."""
+    import bisect
+    U = usd_rate()
+    if not U:
+        print("USD/TRY yok, dolar bazlı metrikler atlandı")
+        return
+    ud, uv = U
+    for r in rows:
+        hp = os.path.join(HIST, f"{r['code']}.csv")
+        if not os.path.exists(hp):
+            continue
+        dates, prices = [], []
+        with open(hp, encoding="utf-8") as fh:
+            for ln in fh:
+                d, p = ln.rstrip("\n").split(",")
+                i = bisect.bisect_right(ud, d) - 1
+                if i < 0 or float(p) <= 0:
+                    continue
+                dates.append(date.fromisoformat(d))
+                prices.append(float(p) / uv[i])
+        if len(prices) < 30:
+            continue
+        end, wu = dates[-1], {}
+        for y in WINDOWS:
+            try:
+                start = end.replace(year=end.year - y)
+            except ValueError:
+                start = end.replace(year=end.year - y, day=28)
+            before = [i for i, d in enumerate(dates) if d <= start]
+            if before:
+                s = before[-1]
+            else:
+                s = 0
+                if (end - dates[0]).days / (end - start).days < COVER:
+                    continue
+            m = metrics(dates[s:], prices[s:])
+            if m:
+                wu[str(y)] = m
+        r["wu"] = wu
+        r["curU"] = round(prices[-1] / max(prices) - 1, 6)
+
+
 def fund_row(f):
     h = get(f"{API}/history/{f['code']}.json")
     if not h or not h.get("prices"):
@@ -262,11 +316,21 @@ def main():
         "allocOk": bool(alloc),
         "funds": rows,
     }
-    pass
+    add_usd(rows)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
     print(len(rows), "fon yazıldı ->", OUT)
 
 
+def usd_only():
+    """Ağ olmadan: mevcut data.json'a dolar bazlı metrikleri ekler."""
+    with open(OUT, encoding="utf-8") as fh:
+        out = json.load(fh)
+    add_usd(out["funds"])
+    with open(OUT, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+    print(sum(1 for r in out["funds"] if r.get("wu")), "fona dolar metrikleri eklendi")
+
+
 if __name__ == "__main__":
-    main()
+    usd_only() if "--usd" in sys.argv else main()
