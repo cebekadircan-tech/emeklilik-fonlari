@@ -1,0 +1,39 @@
+name: Para akışı verisini güncelle
+
+on:
+  schedule:
+    - cron: "47 10 * * 1-5"   # hafta içi 13:47 (Türkiye saati), fiyat güncellemesinden sonra
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["akis.py", ".github/workflows/akis.yml"]
+
+permissions:
+  contents: write
+
+concurrency: akis
+
+jobs:
+  akis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pytefas>=0.4"
+      - name: Pay sayısı ve yatırımcı verisini çek (ilk çalışmada 400 gün geriye doldurur)
+        run: python akis.py
+      - name: Değişiklik varsa kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add akis flows.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Para akışı verisi güncellendi $(date -u +%F)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q && exit 0
+            sleep 10
+          done
+          exit 1
