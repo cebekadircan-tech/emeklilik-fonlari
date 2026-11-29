@@ -70,6 +70,14 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
 .tile.na{opacity:.55}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin-top:6px}
 .leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.chk{flex-direction:row!important;align-items:center;gap:8px!important;font-size:15px!important;color:var(--ink)!important;min-height:44px}
+.chk input{width:20px;height:20px;min-height:0}
+.ctab td{vertical-align:top}.ctab td .nm{font-size:13px}
+.ctab td.best{background:#123a66}.ctab td.best b{color:var(--sky)}
+.invrow td{color:var(--mute);font-size:14px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.notes{margin-top:22px;color:var(--mute);font-size:14px}.notes summary{cursor:pointer;color:var(--ink);min-height:44px;display:flex;align-items:center}
+.notes a,#cbes a{color:var(--sky)}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ctrl{gap:12px}.ctrl label{flex:1 1 140px}.ctrl label:has(.seg){flex:1 1 100%}.seg button{padding:0 8px;font-size:14px}input[type=number]{width:100%}#q{width:100%}td.f{min-width:150px}}
 @media(prefers-reduced-motion:no-preference){tbody tr:not(.det){transition:background .15s}tbody tr:not(.det):hover td{background:#123a66}}
@@ -80,7 +88,7 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
   <h1>BES fon karnesi</h1>
   <p class="sub" id="sub">Tüm emeklilik fonları. "Altın", "yabancı", "dolar" ya da "euro" yaz; o varlığı tutan fonları Sharpe, Sortino ve Calmar'a göre karşılaştır. Veriler her iş günü TEFAS fiyatlarından yeniden hesaplanır.</p>
 
-  <nav class="tabs" role="tablist"><button id="t-fon" role="tab" aria-selected="true">Fonlar</button><button id="t-port" role="tab" aria-selected="false">Portföyüm</button></nav>
+  <nav class="tabs" role="tablist"><button id="t-fon" role="tab" aria-selected="true">Fonlar</button><button id="t-port" role="tab" aria-selected="false">Portföyüm</button><button id="t-calc" role="tab" aria-selected="false">Ne kadar olurdu?</button></nav>
 <section id="tab-fon">
   <div class="ctrl" role="group" aria-label="Filtreler">
     <label style="flex:1 1 100%">Ara — "altın", "yabancı", "dolar", "euro" yaz ya da fon kodu/adı<input id="q" type="search" placeholder="altın, yabancı, dolar, euro, AMZ…"></label>
@@ -125,6 +133,27 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
     <div class="ctrl"><label style="flex:1 1 220px">Ad<input id="pname" placeholder="ör. Dengeli BES"></label><button class="btn" id="psave">Kaydet</button></div>
     <div id="psaved"></div>
   </div>
+</section>
+<section id="tab-calc" hidden>
+  <p class="sub">Belli bir tutarı 1, 3, 5 ve 10 yıl önce yatırsaydın bugün ne kadar olurdu? Gram altın, dolar, mevduat, S&amp;P 500, Nasdaq 100 ve Portföyüm sekmesinde seçtiğin BES karışımı yan yana. Tüm rakamlar vergi öncesidir.</p>
+  <div class="ctrl">
+    <label>Tutar (TL)<input id="camt" type="text" inputmode="numeric" value="10.000.000"></label>
+    <label>Yatırım<div class="seg" id="cmode"><button data-v="lump">Tek seferde</button><button data-v="month">Her ay bu tutar</button></div></label>
+    <label>Gösterim<div class="seg" id="cview"><button data-v="nom">Nominal TL</button><button data-v="real">Enflasyondan arındırılmış</button><button data-v="usd">Dolar</button></div></label>
+    <label class="chk"><input type="checkbox" id="cdk" checked> BES'e devlet katkısını ekle</label>
+  </div>
+  <p class="hint" id="cbes"></p>
+  <div id="cres"><p class="hint">Yükleniyor…</p></div>
+  <div id="cmore" hidden>
+    <h2>Zaman içinde değer <span class="hint" id="clbl"></span></h2>
+    <div class="seg" id="cwin" style="max-width:380px"><button data-v="1">1 yıl</button><button data-v="3">3 yıl</button><button data-v="5">5 yıl</button><button data-v="10">10 yıl</button></div>
+    <div class="fig" id="cfig"><svg id="csvg" role="img" aria-label="Yatırımların zaman içindeki değeri"></svg></div>
+    <div class="leg" id="cleg"></div>
+    <h2>Risk-getiri oranları <span class="hint" id="clbl2"></span></h2>
+    <div class="scroll"><table><thead><tr><th>Varlık</th><th>Sharpe</th><th>Sortino</th><th>Calmar</th><th>Yıllık bileşik</th><th>Oynaklık</th><th>Maks. düşüş</th></tr></thead><tbody id="crat"></tbody></table></div>
+    <p class="hint" id="crf"></p>
+  </div>
+  <details class="notes"><summary>Varsayımlar ve kaynaklar</summary><div id="csrc"></div></details>
 </section>
 </main>
 <script>
@@ -351,10 +380,11 @@ async function pSaved(){
 function pAdd(code){code=code.trim().toUpperCase();const c=(code.match(/^[A-Z0-9]{3}/)||[''])[0];
   if(!D.funds.some(f=>f.code===c)||P.items.some(x=>x[0]===c))return false;
   P.items.push([c,P.items.length?0:100]);pRows();pSchedule();return true}
-function tab(t){const port=t==='port';$('tab-fon').hidden=port;$('tab-port').hidden=!port;
-  $('t-fon').setAttribute('aria-selected',!port);$('t-port').setAttribute('aria-selected',port);
-  if(port){pHash();if(!P.items.length)pRun()}else{try{history.replaceState(null,'',location.pathname)}catch(e){}}}
-$('t-fon').onclick=()=>tab('fon');$('t-port').onclick=()=>tab('port');
+function tab(t){for(const k of['fon','port','calc']){$('tab-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}
+  if(t==='port'){pHash();if(!P.items.length)pRun()}
+  else{try{history.replaceState(null,'',location.pathname+(t==='calc'?'#hesap':''))}catch(e){}}
+  if(t==='calc')cRun()}
+$('t-fon').onclick=()=>tab('fon');$('t-port').onclick=()=>tab('port');$('t-calc').onclick=()=>tab('calc');
 $('padd').addEventListener('change',e=>{if(pAdd(e.target.value))e.target.value=''});
 $('padd').addEventListener('keydown',e=>{if(e.key==='Enter'&&pAdd(e.target.value))e.target.value=''});
 $('plist').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;P.items[+i][1]=e.target.value===''?0:+String(e.target.value).replace(',','.');pBar();pSchedule()});
@@ -372,7 +402,126 @@ function pInit(){
   $('pfunds').innerHTML=D.funds.map(f=>`<option value="${esc(f.code)} · ${esc(short(f.name))}"></option>`).join('');
   const m=location.hash.match(/^#p=(.+)$/);
   if(m){P.items=decodeURIComponent(m[1]).split(',').map(s=>s.split(':')).filter(x=>D.funds.some(f=>f.code===x[0])).map(x=>[x[0],+x[1]||0]);tab('port');pRows();pRun()}
-  else{pRows();if(location.hash==='#portfoy')tab('port')}}
+  else{pRows();if(location.hash==='#portfoy')tab('port');if(location.hash==='#hesap')tab('calc')}}
+
+/* ---------- Ne kadar olurdu? sekmesi ---------- */
+const C={mode:'lump',view:'nom',win:null,M:null,timer:null};
+const MW={2015:[1201.5,1201.5,1201.5,1201.5,1201.5,1201.5,1273.5,1273.5,1273.5,1273.5,1273.5,1273.5],2016:1647,2017:1777.5,2018:2029.5,2019:2558.4,2020:2943,2021:3577.5,
+ 2022:[5004,5004,5004,5004,5004,5004,6471,6471,6471,6471,6471,6471],2023:[10008,10008,10008,10008,10008,10008,13414.5,13414.5,13414.5,13414.5,13414.5,13414.5],2024:20002.5,2025:26005.5,2026:33030};
+const yearMW=y=>{const v=MW[y]??MW[Math.max(...Object.keys(MW).map(Number))];return Array.isArray(v)?v.reduce((a,b)=>a+b,0):v*12};
+const dkRate=y=>y>=2026?0.20:y>=2022?0.30:0.25;
+const toS=a=>({d:a.map(x=>x[0]),p:a.map(x=>x[1])});
+const at=(s,d)=>{const i=lastIdx(s.d,d);return i<0?null:s.p[i]};
+const addM=(d,k)=>{const t=new Date(d+'T00:00:00Z'),day=t.getUTCDate();t.setUTCDate(1);t.setUTCMonth(t.getUTCMonth()+k);const dim=new Date(Date.UTC(t.getUTCFullYear(),t.getUTCMonth()+1,0)).getUTCDate();t.setUTCDate(Math.min(day,dim));return t.toISOString().slice(0,10)};
+const TL=x=>x==null||!isFinite(x)?'–':Math.abs(x)>=1e6?num(x/1e6,Math.abs(x)>=1e8?0:1)+' mn':num(x,0);
+const cpiAt=(d)=>{const c=C.M.cpi;if(!c)return null;const m=d.slice(0,7);let v=null;for(const x of c){if(x[0]<=m)v=x[1];else break}return v};
+function sched(S,end,y){if(C.mode==='lump')return[S];const a=[];for(let k=0;k<12*y;k++){const d=addM(S,k);if(d<=end)a.push(d)}return a}
+/* tek varlık: her katkı o günün fiyatından alınır, bugünkü fiyatla değerlenir */
+function asset(s,dates,amt,end){
+  if(!s||!s.d.length||s.d[0]>addM(dates[0],0)&&dayN(s.d[0])-dayN(dates[0])>7)return null;
+  let u=0;const buys=[];for(const d of dates){const p=at(s,d)??s.p[0];u+=amt/p;buys.push([d,amt/p])}
+  return{val:u*at(s,end),buys,s}}
+function besCalc(H,ws,dates,amt,end){
+  const funds=[];for(let i=0;i<H.length;i++){const r=asset(H[i],dates,amt*ws[i],end);if(!r)return null;funds.push(r)}
+  return{val:funds.reduce((a,f)=>a+f.val,0),funds}}
+function dkCalc(dates,amt,end){
+  const dk=C.M.dk&&toS(C.M.dk);if(!dk)return null;
+  const grants=[];const used={};let pend=0;
+  const credit=(d,g)=>{if(g>0)grants.push([d,g])};
+  const yearOf=d=>+d.slice(0,4);
+  let lastY=yearOf(dates[0]);
+  const flush=(fromY,toY)=>{for(let y=fromY;y<=toY&&pend>0;y++){if(y<2022)continue;const cap=dkRate(y)*yearMW(y)-(used[y]||0);if(cap<=0)continue;
+      const g=Math.min(pend*dkRate(y),cap);used[y]=(used[y]||0)+g;pend-=g/dkRate(y);const d=y+'-01-15';if(d<=end&&d>=dates[0])credit(d,g)}};
+  for(const d of dates){const y=yearOf(d);if(y>lastY){flush(lastY+1,y);lastY=y}
+    const cap=dkRate(y)*yearMW(y)-(used[y]||0),g=Math.min(amt*dkRate(y),Math.max(cap,0));used[y]=(used[y]||0)+g;credit(d,g);
+    if(y>=2022)pend+=amt-g/dkRate(y)}
+  flush(lastY+1,yearOf(end));
+  let val=0,tot=0;for(const[d,g]of grants){const p=at(dk,d);if(p){val+=g/p*at(dk,end);tot+=g}}
+  const yrs=(dayN(end)-dayN(dates[0]))/365.25,vest=yrs>=10?0.6:yrs>=6?0.35:yrs>=3?0.15:0;
+  return{val,tot,vest,grants,dk}}
+function view(x,dates,amt,end){ // x: nominal bugünkü değer → seçilen gösterim
+  const inv=dates.length*amt;
+  if(C.view==='usd'){const u=toS(C.M.usd);const iu=dates.reduce((a,d)=>a+amt/at(u,d),0);return{v:x/at(u,end),inv:iu,cur:'$'}}
+  if(C.view==='real'){const ce=cpiAt(end);if(!ce)return null;const ir=dates.reduce((a,d)=>a+amt*ce/cpiAt(d),0);return{v:x,inv:ir,cur:'₺'}}
+  return{v:x,inv,cur:'₺'}}
+const NAMES={gold:'Gram altın',usd:'Dolar',dep:'Mevduat',spx:'S&P 500',ndx:'Nasdaq 100',bes:'BES portföyüm',besdk:'BES + devlet katkısı'};
+const CC={gold:'#ffd166',usd:'#7bd389',dep:'#a9c1da',spx:'#8fd3ff',ndx:'#c3a6ff',bes:'#ff9f68',besdk:'#ffffff'};
+async function cRun(){
+  if(!C.M){try{C.M=await fetch('market.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()})}catch(e){$('cres').innerHTML='<p class="warn">Piyasa verisi henüz hazır değil; ilk güncelleme bitince burada görünecek.</p>';return}}
+  const M=C.M,amt=+String($('camt').value).replace(/\D/g,'')||0;
+  if(!amt){$('cres').innerHTML='<p class="hint">Bir tutar yaz.</p>';return}
+  if(C.view==='real'&&!M.cpi){$('cres').innerHTML='<p class="warn">Enflasyon (TÜFE) verisi henüz yok. EVDS anahtarı eklenince bu görünüm açılır.</p>';return}
+  const S={};for(const k of['gold','usd','dep','spx','ndx'])if(M[k])S[k]=toS(M[k]);
+  const items=P.items.filter(x=>+x[1]>0);let H=null,ws=null;
+  if(items.length){try{H=await Promise.all(items.map(x=>hist(x[0])));ws=norm(items)}catch(e){H=null}}
+  $('cbes').innerHTML=items.length?'BES portföyü: '+items.map(x=>esc(x[0])+' %'+num(+x[1]/items.reduce((a,z)=>a+ +z[1],0)*100,0)).join(', ')+' (Portföyüm sekmesinden değiştirebilirsin)':'BES satırı için <a href="#portfoy" id="cgo">Portföyüm sekmesinde</a> fon ve oran seç.';
+  const ends=Object.values(S).map(s=>s.d[s.d.length-1]);if(H)H.forEach(h=>ends.push(h.d[h.d.length-1]));
+  const end=ends.reduce((a,b)=>b<a?b:a);
+  const R={};
+  for(const y of[1,3,5,10]){const st=yearsBack(end,y),dates=sched(st,end,y);R[y]={dates,rows:{}};
+    for(const k of Object.keys(S)){const r=asset(S[k],dates,amt,end);if(r)R[y].rows[k]=r}
+    if(H){const b=besCalc(H,ws,dates,amt,end);if(b){R[y].rows.bes=b;if($('cdk').checked){const dk=dkCalc(dates,amt,end);if(dk)R[y].rows.besdk={val:b.val+dk.val,dk,b}}}}}
+  C.R=R;C.end=end;C.amt=amt;
+  const keys=['gold','usd','dep','spx','ndx','bes','besdk'].filter(k=>[1,3,5,10].some(y=>R[y].rows[k]));
+  const cell=(y,k)=>{const r=R[y].rows[k];if(!r)return'<td class="hint">veri yok</td>';const v=view(r.val,R[y].dates,amt,end);if(!v)return'<td>–</td>';
+    const g=v.v/v.inv-1,best=Math.max(...Object.values(R[y].rows).map(z=>{const w=view(z.val,R[y].dates,amt,end);return w?w.v/w.inv:-1}))===v.v/v.inv;
+    const extra=k==='besdk'?`<span class="nm">DK ${TL(r.dk.val)} · hak edilen %${num(r.dk.vest*100,0)}</span>`:'';
+    return`<td${best?' class="best"':''}><b>${v.cur==='$'?'$':''}${TL(v.v)}${v.cur==='₺'?' ₺':''}</b><span class="nm ${g<0?'neg':''}">${g>=0?'+':''}${pct(g,0)}</span>${extra}</td>`};
+  const inv=y=>{const v=view(0,R[y].dates,amt,end);return v?`${v.cur==='$'?'$':''}${TL(v.inv)}${v.cur==='₺'?' ₺':''}`:'–'};
+  $('cres').innerHTML=`<div class="scroll"><table class="ctab"><thead><tr><th>${C.view==='real'?'Bugünkü parayla':C.view==='usd'?'Dolar karşılığı':'Nominal TL'}</th>${[1,3,5,10].map(y=>`<th>${y} yıl önce</th>`).join('')}</tr></thead>
+   <tbody><tr class="invrow"><td class="f">Yatırılan${C.view==='real'?' (bugünkü parayla)':''}</td>${[1,3,5,10].map(y=>`<td>${inv(y)}</td>`).join('')}</tr>
+   ${keys.map(k=>`<tr><td class="f"><i class="dot" style="background:${CC[k]}"></i>${NAMES[k]}</td>${[1,3,5,10].map(y=>cell(y,k)).join('')}</tr>`).join('')}</tbody></table></div>
+   <p class="hint">Bugünkü değer ve yatırılana göre ${C.view==='real'?'reel (enflasyon sonrası) ':''}getiri. Her sütunda en iyisi vurgulu. Son fiyat tarihi: ${dt(end)}.</p>`;
+  const avail=[10,5,3,1].filter(y=>Object.keys(R[y].rows).length);if(!C.win||!avail.includes(C.win))C.win=avail.includes(5)?5:avail[0];
+  for(const b of $('cwin').children)b.setAttribute('aria-pressed',+b.dataset.v===C.win);
+  for(const g of['cmode','cview'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===C[g==='cmode'?'mode':'view']);
+  $('cmore').hidden=false;cChart();cRatios();
+  $('csrc').innerHTML=Object.entries(M.src||{}).map(([k,v])=>`<p><b>${esc({usd:'Dolar',gold:'Gram altın',spx:'S&P 500',ndx:'Nasdaq 100',cpi:'Enflasyon',dep:'Mevduat',dk:'Devlet katkısı fonları'}[k]||k)}:</b> ${esc(v)}</p>`).join('')+
+   `<p><b>BES:</b> TEFAS günlük fiyatları; oranlar başta senin yazdığın gibi, sonra dengelenmez. Aylık modda her katkı aynı oranlarla bölünür.</p>
+   <p><b>Devlet katkısı:</b> 2013–2021 %25, 2022–2025 %30, 2026'dan itibaren %20; yıllık üst sınır o yılın brüt asgari ücret toplamı × oran. 2022'den sonra sınırı aşan katkılar sonraki yıllarda devlet katkısı almaya devam eder (her yıl 15 Ocak'ta yansıtıldı varsayıldı). Devlet katkısı, devlet katkısı fonlarının ortalamasıyla değerlenir. Hak ediş: 3 yıl %15, 6 yıl %35, 10 yıl %60; 10 yıl + 56 yaş %100. Tablodaki "BES + devlet katkısı" tamamını gösterir, hak edilen oran altında yazar.</p>
+   <p><b>Vergiler ve masraflar:</b> Hesaplara dahil değil (mevduat stopajı, BES çıkış stopajı, yurt dışı ETF vergisi, döviz alım-satım makası). Fon fiyatları fon yönetim giderlerinden sonra oluştuğu için onlar zaten içeride.</p>
+   <p><b>Enflasyondan arındırılmış:</b> Her katkı TÜFE ile bugünkü paraya çevrilip toplandı; bugünkü değer bununla karşılaştırıldı.</p>`}
+function cSeries(k,y){ // seçilen ufukta katkıların zaman içindeki değeri
+  const R=C.R[y],r=R.rows[k];if(!r)return null;
+  const parts=k==='bes'?r.funds:k==='besdk'?r.b.funds:[r];
+  const grid=(parts[0].s.d).filter(d=>d>=R.dates[0]&&d<=C.end);const out=[];
+  const u=C.M.usd&&toS(C.M.usd),ce=cpiAt(C.end);
+  for(let i=0;i<grid.length;i+=Math.max(1,Math.floor(grid.length/260))){const d=grid[i];let v=0;
+    for(const p of parts)for(const[bd,un]of p.buys)if(bd<=d)v+=un*at(p.s,d);
+    if(k==='besdk')for(const[gd,g]of r.dk.grants)if(gd<=d)v+=g/at(r.dk.dk,gd)*at(r.dk.dk,d);
+    if(C.view==='usd')v/=at(u,d);if(C.view==='real'){const c=cpiAt(d);if(c)v*=ce/c}
+    out.push([d,v])}
+  return out}
+function cChart(){
+  const y=C.win,keys=Object.keys(C.R[y].rows),s=$('csvg');
+  const lines=keys.map(k=>({k,v:cSeries(k,y)})).filter(l=>l.v&&l.v.length>1);
+  $('clbl').textContent=`· ${y} yıl, ${C.view==='usd'?'dolar':C.view==='real'?'bugünkü parayla':'nominal TL'}`;
+  const t0=dayN(C.R[y].dates[0]),t1=dayN(C.end);let lo=0,hi=-Infinity;lines.forEach(l=>l.v.forEach(x=>{if(x[1]>hi)hi=x[1]}));
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight,pl=56,pr=10,pt=10,pb=26;
+    const X=d=>pl+(dayN(d)-t0)/(t1-t0||1)*(W-pl-pr),Y=v=>pt+(hi-v)/(hi-lo||1)*(H-pt-pb);
+    let step=Math.pow(10,Math.floor(Math.log10(hi/4||1)));while(hi/step>5)step*=2;
+    let g='';for(let v=0;v<=hi;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#22476f"/><text x="${pl-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#a9c1da">${TL(v)}</text>`;
+    g+=`<text x="${pl}" y="${H-6}" font-size="11" fill="#a9c1da">${dt(C.R[y].dates[0])}</text><text x="${W-pr}" y="${H-6}" text-anchor="end" font-size="11" fill="#a9c1da">${dt(C.end)}</text>`;
+    for(const l of lines){let p='';l.v.forEach(([d,v],i)=>p+=(i?'L':'M')+X(d).toFixed(1)+','+Y(v).toFixed(1));g+=`<path d="${p}" fill="none" stroke="${CC[l.k]}" stroke-width="${l.k.startsWith('bes')?2.5:1.6}" stroke-linejoin="round"/>`}
+    s.innerHTML=g};
+  if(C.ro)C.ro.disconnect();C.ro=new ResizeObserver(draw);C.ro.observe(s);draw();
+  $('cleg').innerHTML=lines.map(l=>`<span><i style="background:${CC[l.k]}"></i>${NAMES[l.k]}</span>`).join('')}
+function cRatios(){
+  const y=C.win,R=C.R[y];$('clbl2').textContent=`· ${y} yıl, TL bazında, tek seferlik yatırımla`;
+  const dep=R.rows.dep&&metr(series([R.rows.dep.s],[1],y,C.end));const rf=dep?dep.cagr:rfFor(Math.min(y,5));
+  const row=(k,m)=>{if(!m)return'';const q={sh:(m.mu-rf)/m.sd,so:(m.mu-rf)/m.dd,ca:m.mdd<0?m.cagr/-m.mdd:null};
+    return`<tr><td class="f"><i class="dot" style="background:${CC[k]}"></i>${NAMES[k]}</td><td>${num(q.sh)}</td><td>${num(q.so)}</td><td>${num(q.ca)}</td><td>${pct(m.cagr)}</td><td>${pct(m.sd)}</td><td class="neg">${pct(m.mdd)}</td></tr>`};
+  let h='';for(const k of['gold','usd','spx','ndx'])if(R.rows[k])h+=row(k,metr(series([R.rows[k].s],[1],y,C.end)));
+  if(R.rows.bes){const b=R.rows.bes.funds.map(f=>f.s);h+=row('bes',metr(series(b,norm(P.items.filter(x=>+x[1]>0)),y,C.end)))}
+  $('crat').innerHTML=h||'<tr><td colspan="7">veri yok</td></tr>';
+  $('crf').textContent=dep?`Risksiz getiri olarak aynı dönemin mevduat getirisi (yıllık ${pct(rf)}) kullanıldı; mevduatın kendisi bu yüzden tabloda yok.`:''}
+function cSched(){clearTimeout(C.timer);C.timer=setTimeout(cRun,300)}
+$('camt').addEventListener('input',e=>{const n=String(e.target.value).replace(/\D/g,'');e.target.value=n?(+n).toLocaleString('tr-TR'):'';cSched()});
+$('cmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.mode=b.dataset.v;cRun()};
+$('cview').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.view=b.dataset.v;cRun()};
+$('cwin').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.win=+b.dataset.v;for(const x of $('cwin').children)x.setAttribute('aria-pressed',x===b);cChart();cRatios()};
+$('cdk').onchange=cRun;
+$('cbes').addEventListener('click',e=>{if(e.target.id==='cgo'){e.preventDefault();tab('port')}});
 
 function start(d){D=d;
   $('meta').textContent=`Fiyat tarihi: ${dt(d.dataDate)} · Hesaplama: ${d.updated.replace('T',' ').slice(0,16)} UTC · ${d.funds.length} emeklilik fonu · Kaynak: ${d.source}`;

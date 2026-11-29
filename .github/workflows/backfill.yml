@@ -1,0 +1,25 @@
+name: Eski fiyatları 10 yıla tamamla
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["backfill.py", ".github/workflows/backfill.yml"]
+
+permissions:
+  contents: write
+
+concurrency: backfill
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pytefas>=0.4"
+      - name: Geriye doldur (parça parça kaydeder)
+        run: python backfill.py

@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ["update.py", "market.py", "backfill.py", ".github/workflows/update.yml"]
+    paths: ["update.py", "market.py", ".github/workflows/update.yml"]
 
 permissions:
   contents: write
@@ -24,9 +24,6 @@ jobs:
         run: pip install "pytefas>=0.4"
       - name: Metrikleri hesapla
         run: python update.py
-      - name: Eski fiyatları 10 yıla tamamla (bir kerelik)
-        run: python backfill.py
-        continue-on-error: true
       - name: Piyasa verisi (altın, dolar, mevduat, S&P 500, Nasdaq 100, TÜFE)
         run: python market.py
         continue-on-error: true
@@ -39,4 +36,5 @@ jobs:
           git add data.json hist
           if [ -f market.json ]; then git add market.json; fi
           git diff --cached --quiet || git commit -m "Fon verisi güncellendi $(date -u +%F)"
+          git pull -q --rebase origin main || true
           git push
