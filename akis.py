@@ -3,11 +3,12 @@
 TEFAS'tan (pytefas, columns="info") her fonun günlük pay sayısı, yatırımcı sayısı,
 fon büyüklüğü ve fiyatını çeker, akis/<KOD>.csv dosyalarına yazar:
     tarih,pay_sayisi,yatirimci,buyukluk,fiyat
-İlk çalışmada ~400 günü geriye doldurur; sonraki çalışmalarda yalnızca son günleri ekler.
+İlk çalışmada ~5 yılı geriye doldurur; sonraki çalışmalarda yalnızca son günleri ekler.
 Ardından flows.json üretir (sayfadaki "Para nereye gidiyor?" sekmesi bunu okur).
 
 Net giriş (bir gün) = (bugünkü pay sayısı − dünkü pay sayısı) × bugünkü fiyat.
 """
+import bisect
 import glob
 import json
 import os
@@ -20,7 +21,7 @@ from update import category, company, theme  # aynı kategori kuralları
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DIR = os.path.join(ROOT, "akis")
 OUT = os.path.join(ROOT, "flows.json")
-BACK_DAYS = 400          # 1 yıllık dönem + tampon
+BACK_DAYS = 5 * 365 + 75  # 5 yıl + tampon (strateji testi için)
 CHUNK = 28               # TEFAS tek istekte en çok 28 gün veriyor
 REFRESH = 7              # her gün son 7 günü yeniden çek (TEFAS düzeltmeleri için)
 SPLIT = 0.25             # günlük fiyat değişimi bundan büyükse bölünme/birleşme say
@@ -152,9 +153,12 @@ def build(data):
     data = {c: r for c, r in data.items() if r}
     alld = sorted({d for r in data.values() for d in r})
     first_g, last_g = date.fromisoformat(alld[0]), date.fromisoformat(alld[-1])
-    # haftalar: son tarihten geriye 7'şer gün (52 hafta)
-    wk_ends = [last_g - timedelta(days=7 * k) for k in range(52)][::-1]
-    wk_ends = [w for w in wk_ends if w - timedelta(days=7) >= first_g]
+    # haftalar: son tarihten geriye 7'şer gün; sayfa grafiği son 52 haftayı, strateji testi hepsini kullanır
+    n_wk = (last_g - first_g).days // 7
+    all_wk = [last_g - timedelta(days=7 * k) for k in range(n_wk)][::-1]
+    all_iso = [w.isoformat() for w in all_wk]
+    wk_ends = all_wk[-52:]
+    WK = {}
     starts = {k: (last_g - timedelta(days=7)) if k == "1h" else months_back(last_g, m)
               for k, (_, m) in PERIODS.items()}
     funds, total_splits = [], 0
@@ -185,10 +189,19 @@ def build(data):
             f = sum(v for d, v in fl if si < d <= last_g.isoformat())
             b = at(rows, ds, si) or (0, 0, 0, 0)
             per[k] = [round(f), end[1] - b[1], round(b[2])]
-        wk = []
-        for w in wk_ends:
-            a, z = (w - timedelta(days=7)).isoformat(), w.isoformat()
-            wk.append(round(sum(v for d, v in fl if a < d <= z) / 1e3))
+        full = [0.0] * len(all_iso)
+        for d, v in fl:
+            i = bisect.bisect_left(all_iso, d)
+            if i < len(all_iso) and (i > 0 or d > (all_wk[0] - timedelta(days=7)).isoformat()):
+                full[i] += v
+        aum_w, j = [], -1
+        for z in all_iso:                      # hafta sonundaki fon büyüklüğü
+            while j + 1 < len(ds) and ds[j + 1] <= z:
+                j += 1
+            aum_w.append(round(rows[ds[j]][2] / 1e6) if j >= 0 and (alive or ds[-1] >= z) else 0)
+        first_i = bisect.bisect_left(all_iso, ds[0])
+        WK[code] = [first_i, [round(x / 1e3) for x in full[first_i:]], aum_w[first_i:]]
+        wk = [round(x / 1e3) for x in full[-len(wk_ends):]]
         funds.append({
             "c": code, "n": name, "co": m.get("co") or company(name), "cat": cat, "grp": grp,
             "oks": "OKS" in name.upper().split(), "aum": round(end[2]), "inv": end[1], "p": per, "wk": wk,
@@ -205,6 +218,9 @@ def build(data):
     }
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, separators=(",", ":"))
+    # strateji testi için tüm haftalar: {kod: [ilk hafta no, haftalık net giriş (bin TL), hafta sonu büyüklük (mn TL)]}
+    with open(os.path.join(ROOT, "flows_wk.json"), "w", encoding="utf-8") as fh:
+        json.dump({"weeks": all_iso, "f": WK}, fh, separators=(",", ":"))
     print(len(funds), "fon ->", OUT, "| veri:", alld[0], "→", alld[-1], "| bölünme:", total_splits)
 
 
