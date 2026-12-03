@@ -29,6 +29,8 @@ jobs:
         continue-on-error: true
         env:
           EVDS_KEY: ${{ secrets.EVDS_KEY }}
+      - name: Dolar bazlı metrikleri güncel kurla yeniden hesapla
+        run: python update.py --usd
       - name: Değişiklik varsa kaydet
         run: |
           git config user.name "github-actions[bot]"
