@@ -841,7 +841,7 @@ $('slog').onclick=e=>{const b=e.target.closest('button');if(!b)return;SG.log=b.d
 
 /* ---------- Aylık model portföy ---------- */
 const MC=[['yab','Yabancı hisse'],['yer','Yerli hisse'],['eur','Eurobond'],['alt','Altın'],['emt','Emtia'],['lik','Likit']];
-const coKey=c=>{const w=up(c).replace(/\s+/g,' ').trim().split(' ');return w[0]==='ALLIANZ'?w.slice(0,2).join(' '):w[0]};
+const coKey=c=>up(c).replace(/\s+/g,' ').trim().split(' ')[0];
 function mClass(f){const n=up(f.name),g=f.g||{};
   if(f.cat!=='Döviz Borçlanma'&&(f.tema==='Yabancı / Teknoloji'||(g.yabanci||0)>=50))return'yab';
   if(f.cat==='Hisse Senedi'||f.cat==='Endeks')return'yer';
@@ -855,7 +855,7 @@ const MM={mode:store.get('smode','model'),co:(()=>{try{const a=JSON.parse(store.
 const MK={model:'Model portföy (aylık kazanan)',hold:'Model al-tut',gold:'Gram altın',usd:'Dolar',dep:'Para piyasası',spx:'S&P 500',ndx:'Nasdaq 100'};
 const MCOL={model:'#ffffff',hold:'#ff9f68',gold:'#ffd166',usd:'#7bd389',dep:'#a9c1da',spx:'#8fd3ff',ndx:'#c3a6ff'};
 function mFill(){
-  const cos={};D.funds.forEach(f=>{if(mClass(f)){const k=coKey(f.co);if(!cos[k])cos[k]=k.startsWith('ALLIANZ ')?k:(short(f.co)||f.co)}});
+  const cos={};D.funds.forEach(f=>{if(mClass(f)){const k=coKey(f.co);if(!cos[k])cos[k]=k==='ALLIANZ'?'Allianz':(short(f.co)||f.co)}});
   const ks=Object.keys(cos).sort((a,b)=>a.localeCompare(b,'tr'));MM.co=MM.co.filter(k=>cos[k]);
   $('mco').innerHTML=`<label class="chk"><input type="checkbox" data-all="1"${MM.co.length?'':' checked'}> Tümü</label>`+ks.map(k=>`<label class="chk"><input type="checkbox" value="${esc(k)}"${MM.co.includes(k)?' checked':''}> ${esc(cos[k])}</label>`).join('');
   $('mcos').textContent=MM.co.length?MM.co.map(k=>cos[k]).join(', '):'Tümü (tüm şirketler)';$('moks').value=MM.oks;

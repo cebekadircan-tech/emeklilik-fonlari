@@ -23,7 +23,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SPLIT = 0.25
 
 NAMES = {
-    "AGESA": "AgeSA", "ALLIANZ HAYAT": "Allianz Hayat", "ALLIANZ YAŞAM": "Allianz Yaşam", "ANADOLU": "Anadolu Hayat",
+    "AGESA": "AgeSA", "ALLIANZ": "Allianz", "ANADOLU": "Anadolu Hayat",
     "AXA": "AXA Hayat", "BEREKET": "Bereket", "BNP": "BNP Paribas Cardif", "GARANTİ": "Garanti Emeklilik",
     "HDI": "HDI Fiba", "KATILIM": "Katılım Emeklilik", "METLİFE": "MetLife", "QNB": "QNB Sağlık Hayat",
     "TÜRKİYE": "Türkiye Hayat", "VİENNALİFE": "Viennalife", "ZURICH": "Zurich Yaşam",
@@ -51,7 +51,7 @@ ASSET_OF = {k: g for g, ks in ASSET for k in ks}
 
 def co_key(co):
     w = co.upper().replace("  ", " ").split()
-    return " ".join(w[:2]) if w[0] == "ALLIANZ" else w[0]
+    return w[0]  # Allianz Hayat ve Allianz Yaşam tek "Allianz" olarak birleştirilir
 
 
 def load_akis():
