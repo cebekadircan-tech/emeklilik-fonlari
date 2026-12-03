@@ -83,7 +83,8 @@ def cmp_prices(df, label, hist_cache, akis=False):
                     a_ok += 1
                 else:
                     a_bad.append([code, d, a[0], float(r.shares_outstanding), a[1], int(r.investor_count)])
-    R[label] = {"karsilastirilan": n, "ayni": ok, "farkli": len(bad), "sitede_yok": miss, "ornek_farklar": bad[:15]}
+    mx = max([abs(x[2] / x[3] - 1) for x in bad] or [0])
+    R[label] = {"karsilastirilan": n, "ayni": ok, "farkli": len(bad), "maks_goreli_fark": mx, "1e-4_ustu": sum(1 for x in bad if abs(x[2] / x[3] - 1) > 1e-4), "sitede_yok": miss, "ornek_farklar": sorted(bad, key=lambda x: -abs(x[2] / x[3] - 1))[:8]}
     if akis:
         R["pay_yatirimci_son_gunler"] = {"karsilastirilan": a_n, "ayni": a_ok, "farkli": len(a_bad), "ornek_farklar": a_bad[:10]}
     print(label, R[label], flush=True)
@@ -170,9 +171,35 @@ def main():
             R["spy_stooq_1y"] = {"baslangic": a, "bitis": b, "site_getiri_usd": round(site_ret * 100, 2), "stooq_fiyat_getirisi": round(px_ret * 100, 2), "fark_puan": round((site_ret - px_ret) * 100, 2), "not": "Site serisi temettü dahil; fark yaklaşık temettü verimi kadar olmalı"}
     except Exception as ex:  # noqa: BLE001
         R["spy_stooq_1y"] = {"hata": str(ex)}
+    # ikinci kaynaklar: anlık ons altın (gold-api.com) ve S&P 500 endeksi (FRED)
+    try:
+        oz = float(json.loads(get("https://api.gold-api.com/price/XAU"))["price"])
+        g = M["gold"][-1]
+        gr = oz * usd[M["usd"][-1][0]] / 31.1035
+        R["gram_altin_goldapi"] = {"site_tarih": g[0], "site": round(g[1], 2), "anlik_ons_usd": oz, "anlik_gram_tl": round(gr, 2), "fark_yuzde": round((g[1] / gr - 1) * 100, 2), "not": "Site son kapanış, karşılaştırma anlık fiyat"}
+    except Exception as ex:  # noqa: BLE001
+        R["gram_altin_goldapi"] = {"hata": str(ex)}
+    try:
+        txt = get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500").decode()
+        sp = {}
+        for r in csv.reader(io.StringIO(txt)):
+            try:
+                sp[r[0]] = float(r[1])
+            except (ValueError, IndexError):
+                pass
+        s = dict(M["spx"])
+        ds = [dd for dd in sorted(s) if dd in sp]
+        b_ = ds[-1]
+        a_ = [dd for dd in ds if dd <= (date.fromisoformat(b_) - timedelta(days=365)).isoformat()][-1]
+        site_ret = (s[b_] / usd_at(b_)) / (s[a_] / usd_at(a_)) - 1
+        idx_ret = sp[b_] / sp[a_] - 1
+        R["sp500_fred_1y"] = {"baslangic": a_, "bitis": b_, "site_SPY_temettu_dahil_usd": round(site_ret * 100, 2), "FRED_SP500_endeks_fiyat": round(idx_ret * 100, 2), "fark_puan": round((site_ret - idx_ret) * 100, 2), "not": "Fark ≈ temettü verimi (~%1-1,5) olmalı"}
+    except Exception as ex:  # noqa: BLE001
+        R["sp500_fred_1y"] = {"hata": str(ex)}
     with open(os.path.join(ROOT, "dogrulama.json"), "w", encoding="utf-8") as fh:
         json.dump(R, fh, ensure_ascii=False, indent=1)
-    print(json.dumps(R, ensure_ascii=False)[:6000])
+    for k, v in R.items():
+        print("SONUC", k, json.dumps(v, ensure_ascii=False)[:1500])
 
 
 if __name__ == "__main__":
