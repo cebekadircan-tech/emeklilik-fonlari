@@ -72,6 +72,8 @@ def fetch(cr, a, b, data):
             df = cr.fetch(s.isoformat(), e.isoformat(), kind="EMK", columns="info")
         except Exception as ex:  # noqa: BLE001
             print(f"{s} – {e}: hata {ex}", flush=True)
+            if "Baslang" in str(ex):   # TEFAS bu kadar eski tarihi vermiyor: tekrar deneme
+                continue
             if (e - s).days >= 2:
                 m = s + (e - s) / 2
                 todo[:0] = [(s, m), (m + timedelta(days=1), e)]
