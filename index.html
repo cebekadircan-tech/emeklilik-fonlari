@@ -92,7 +92,7 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
 .tabs{overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap;flex:0 0 auto;padding:10px 12px}
 .dbar{position:relative;width:150px;height:12px;margin-left:auto}.dbar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
 .dbar i{position:absolute;top:0;bottom:0;border-radius:2px}.dbar i.p{left:50%;background:var(--sky)}.dbar i.n{right:50%;background:var(--pink)}
-.pos{color:var(--sky)}.msel{position:relative}.msel summary{list-style:none;cursor:pointer;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msel summary::after{content:' ▾';color:var(--mute)}.msel>div{position:absolute;z-index:5;left:0;right:0;min-width:260px;max-height:340px;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:4px;box-shadow:0 8px 24px #0008}.mwg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.mwg label{color:var(--ink)!important;font-size:14px!important}.mwg input{width:100%;text-align:right}@media(max-width:600px){.mwg{grid-template-columns:repeat(3,minmax(0,1fr))}}#smode button,#mlb button,#mwin button{flex:1 0 auto}#fper button,#fby button,#swin button,#slb button,#slog button{flex:1 0 auto}tr.sel td{background:#123a66}
+.pos{color:var(--sky)}.msel{position:relative}.msel summary{list-style:none;cursor:pointer;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msel summary::after{content:' ▾';color:var(--mute)}.msel>div{position:absolute;z-index:5;left:0;right:0;min-width:260px;max-height:340px;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:4px;box-shadow:0 8px 24px #0008}.kbars{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px}.kb{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:10px;font-size:14px;color:var(--mute)}.kb i,.ky i{display:block;height:100%}.kyears{display:flex;flex-direction:column;gap:8px}.ky{display:grid;grid-template-columns:90px 1fr 110px;align-items:center;gap:10px;font-size:14px;color:var(--mute)}.ky em{font-style:normal;text-align:right}.big3{display:flex;justify-content:space-between;gap:10px;margin:6px 0}.big3 span{display:block;font-size:13px;color:var(--mute)}.big3 b{font-size:22px}#kwin button,#kccy button{flex:1 0 auto}@media(max-width:600px){.kb{grid-template-columns:90px 1fr}.ky{grid-template-columns:60px 1fr 80px}}.mwg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.mwg label{color:var(--ink)!important;font-size:14px!important}.mwg input{width:100%;text-align:right}@media(max-width:600px){.mwg{grid-template-columns:repeat(3,minmax(0,1fr))}}#smode button,#mlb button,#mwin button{flex:1 0 auto}#fper button,#fby button,#swin button,#slb button,#slog button{flex:1 0 auto}tr.sel td{background:#123a66}
 .btn[aria-pressed=true]{background:var(--sky);color:var(--bg)}
 @media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ctrl{gap:12px}.ctrl label{flex:1 1 140px}.ctrl label:has(.seg){flex:1 1 100%}.seg button{padding:0 8px;font-size:14px}input[type=number]{width:100%}#q{width:100%}td.f{min-width:150px}}
@@ -105,7 +105,7 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
   <p class="sub" id="sub">Tüm emeklilik fonları. "Altın", "yabancı", "dolar" ya da "euro" yaz; o varlığı tutan fonları Sharpe, Sortino ve Calmar'a göre karşılaştır. Veriler her iş günü TEFAS fiyatlarından yeniden hesaplanır.</p>
   <p class="hint" style="margin:6px 0 0">Kişisel bir projedir; herhangi bir kurumun görüşünü yansıtmaz. Veriler TEFAS'tan alınır. Geçmiş performans geleceğin garantisi değildir; yatırım tavsiyesi değildir.</p>
 
-  <nav class="tabs" role="tablist"><button id="t-fon" role="tab" aria-selected="true">Fonlar</button><button id="t-port" role="tab" aria-selected="false">Portföyüm</button><button id="t-calc" role="tab" aria-selected="false">Ne kadar olurdu?</button><button id="t-akis" role="tab" aria-selected="false">Para nereye gidiyor?</button><button id="t-str" role="tab" aria-selected="false">Strateji testi</button></nav>
+  <nav class="tabs" role="tablist"><button id="t-fon" role="tab" aria-selected="true">Fonlar</button><button id="t-port" role="tab" aria-selected="false">Portföyüm</button><button id="t-calc" role="tab" aria-selected="false">Ne kadar olurdu?</button><button id="t-akis" role="tab" aria-selected="false">Para nereye gidiyor?</button><button id="t-str" role="tab" aria-selected="false">Strateji testi</button><button id="t-sirket" role="tab" aria-selected="false">Şirketler</button></nav>
 <section id="tab-fon">
   <div class="ctrl" role="group" aria-label="Filtreler">
     <label style="flex:1 1 100%">Ara — "altın", "yabancı", "dolar", "euro" yaz ya da fon kodu/adı<input id="q" type="search" placeholder="altın, yabancı, dolar, euro, AMZ…"></label>
@@ -189,6 +189,32 @@ h2{font-size:20px;font-weight:600;margin:28px 0 10px}
   <div class="fig" id="ffig" style="min-height:260px"><svg id="fsvg" role="img" aria-label="Haftalık net para girişi grafiği"></svg></div>
   <p class="hint">Bir satıra dokunursan grafik o satırı gösterir; yeniden dokununca seçili filtrenin toplamına döner.</p>
   <details class="notes"><summary>Yöntem ve sınırlar</summary><div id="fsrc"></div></details>
+</section>
+<section id="tab-sirket" hidden>
+  <p class="sub">Emeklilik şirketlerinin bütün fonları, fon büyüklükleriyle ağırlıklandırılarak tek bir portföy gibi ele alınır: şirketin parası hangi fonlarda, gerçekte hangi varlıklarda ve nasıl bir getiri sağlamış? OKS fonları hariçtir; devlet katkısı fonları ayrı gösterilir.</p>
+  <div class="ctrl">
+    <label>Dönem<div class="seg" id="kwin"><button data-v="1">1 yıl</button><button data-v="3">3 yıl</button><button data-v="5">5 yıl</button></div></label>
+    <label>Para birimi<div class="seg ccy" id="kccy"><button data-v="tl">TL</button><button data-v="usd">Dolar</button></div></label>
+  </div>
+  <div class="sum" id="ksum"></div>
+  <div class="scroll"><table class="ctab"><thead><tr id="khead"></tr></thead><tbody id="krows"><tr><td class="empty">Yükleniyor…</td></tr></tbody></table></div>
+  <p class="hint">Bir şirkete dokun; aşağıda o şirketin ayrıntısı sektörle karşılaştırmalı görünür.</p>
+  <div id="kdet" hidden>
+    <h2 id="kname"></h2>
+    <div class="tiles" id="ktiles"></div>
+    <h2>Para hangi fonlarda? <span class="hint">fon büyüklüğüne göre, fon kategorisi</span></h2>
+    <div id="kmix"></div>
+    <h2>Gerçekte hangi varlıklarda? <span class="hint" id="klookh"></span></h2>
+    <div id="klook"></div>
+    <h2>Fon dağılımı yıllar içinde <span class="hint">her yılın son ayı</span></h2>
+    <div id="kyears"></div>
+    <h2>Sektör payı <span class="hint" id="kshareh"></span></h2>
+    <div class="fig" style="min-height:240px"><svg id="kshare" role="img" aria-label="Sektör payı grafiği"></svg></div>
+    <h2>Performans <span class="hint" id="kperfh"></span></h2>
+    <div class="fig"><svg id="kperf" role="img" aria-label="Şirket ve sektör performans grafiği"></svg></div>
+    <div class="leg" id="kleg"></div>
+  </div>
+  <details class="notes"><summary>Yöntem ve sınırlar</summary><div id="ksrc"></div></details>
 </section>
 <section id="tab-str" hidden>
   <div class="seg" id="smode" style="max-width:440px;margin-top:18px"><button data-v="model">Aylık model portföy</button><button data-v="cat">Kategori içi</button></div>
@@ -303,7 +329,7 @@ function render(){
   $('rf').placeholder=sug!=null?num(sug*100,1):'0';
   if(st.rfUser==null)$('rf').value='';
   $('rfh').textContent=st.rfUser!=null?'elle girildi':st.ccy==='usd'?'öneri: %3,96 (ABD faizi)':(sug!=null?'öneri: PP fonları medyanı':'öneri yok, 0 alındı');
-  for(const g of['ccy','pccy'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===st.ccy);
+  for(const g of['ccy','pccy','kccy'])for(const b of $(g).children)b.setAttribute('aria-pressed',b.dataset.v===st.ccy);
   const L=list(),col=st.sortCol||st.by;
   const CS=COLS.filter(c=>!c.a||st.asset);
   $('head').innerHTML=CS.map(c=>`<th data-k="${c.k}"${(c.k===col)?' aria-sort="'+(col==='avg'||st.dir<0?'descending':'ascending')+'"':''}>${c.k==='ap'?esc(AL[st.asset])+' %':c.t}</th>`).join('');
@@ -351,7 +377,7 @@ $('q').oninput=e=>{const v=up(e.target.value.trim());
   const K={'ALTIN':'altin','YABANCI':'yabanci','YABANCI HİSSE':'yabanci','DÖVİZ':'doviz','DOVIZ':'doviz','DOLAR':'dolar','USD':'dolar','EURO':'euro','AVRO':'euro'};
   if(K[v]){st.asset=K[v];$('asset').value=st.asset;st.q='';e.target.value='';if(st.cat!=='Tümü'){st.cat='Tümü';$('cat').value='Tümü'}}else st.q=e.target.value;render()};
 $('rf').oninput=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));st.rfUser=isNaN(v)?null:v/100;render()};
-function setCcy(v){if(v===st.ccy)return;st.ccy=v;store.set('ccy',v);st.rfUser=null;st.open=null;fillSelects();render();if(!$('tab-port').hidden)pRun()}
+function setCcy(v){if(v===st.ccy)return;st.ccy=v;store.set('ccy',v);st.rfUser=null;st.open=null;fillSelects();render();if(!$('tab-port').hidden)pRun();if(!$('tab-sirket').hidden)kRender()}
 $('ccy').onclick=e=>{const b=e.target.closest('button');if(b)setCcy(b.dataset.v)};
 $('pccy').onclick=e=>{const b=e.target.closest('button');if(b)setCcy(b.dataset.v)};
 $('win').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.win=b.dataset.v;store.set('win',st.win);st.rfUser=null;fillSelects();render()};
@@ -485,12 +511,12 @@ async function pSaved(){
 function pAdd(code){code=code.trim().toUpperCase();const c=(code.match(/^[A-Z0-9]{3}/)||[''])[0];
   if(!D.funds.some(f=>f.code===c)||P.items.some(x=>x[0]===c))return false;
   P.items.push([c,P.items.length?0:100]);pRows();pSchedule();return true}
-const HASH={calc:'#hesap',akis:'#akis',str:'#strateji'};
-function tab(t){for(const k of['fon','port','calc','akis','str']){$('tab-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}
+const HASH={calc:'#hesap',akis:'#akis',str:'#strateji',sirket:'#sirketler'};
+function tab(t){for(const k of['fon','port','calc','akis','str','sirket']){$('tab-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t)}
   if(t==='port'){pHash();if(!P.items.length)pRun()}
   else{try{history.replaceState(null,'',location.pathname+(HASH[t]||''))}catch(e){}}
-  if(t==='calc')cRun();if(t==='akis')fRun();if(t==='str')sTab();try{const b=$('t-'+t),n=b.parentNode;n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2}catch(e){}}
-for(const k of['fon','port','calc','akis','str'])$('t-'+k).onclick=()=>tab(k);
+  if(t==='calc')cRun();if(t==='akis')fRun();if(t==='str')sTab();if(t==='sirket')kRun();try{const b=$('t-'+t),n=b.parentNode;n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2}catch(e){}}
+for(const k of['fon','port','calc','akis','str','sirket'])$('t-'+k).onclick=()=>tab(k);
 $('padd').addEventListener('change',e=>{if(pAdd(e.target.value))e.target.value=''});
 $('padd').addEventListener('keydown',e=>{if(e.key==='Enter'&&pAdd(e.target.value))e.target.value=''});
 $('plist').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;P.items[+i][1]=e.target.value===''?0:+String(e.target.value).replace(',','.');pBar();pSchedule()});
@@ -930,6 +956,82 @@ $('moks').onchange=e=>{MM.oks=e.target.value;mSched()};
 $('mlb').onclick=e=>{const b=e.target.closest('button');if(!b)return;MM.lb=+b.dataset.v;store.set('mlb',MM.lb);mSched()};
 $('mwin').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;MM.win=+b.dataset.v;store.set('mwin',MM.win);mDet()};
 $('mw').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;MM.w[k]=Math.max(0,+String(e.target.value).replace(',','.')||0);store.set('mw',JSON.stringify(MM.w));mSched()});
+
+/* ---------- Şirketler sekmesi ---------- */
+const K={J:null,win:store.get('kwin','5'),sel:null,sort:'aum',dir:-1,ro:{}};
+const KCOL=['#8fd3ff','#ffd166','#ff9f68','#7bd389','#c3a6ff','#ff5c8a','#5ec4b6','#f2a7d8','#a9c1da','#e8c39e','#6fa8ff','#b5e48c','#ffadad','#9d8df1','#d4d4d4'];
+async function kLoad(){if(K.J)return K.J;K.J=await fetch('sirketler.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('sirketler.json');return r.json()});
+  const J=K.J,S=J.companies.find(c=>c.k==='Sektör');K.S=S;K.mixOrder=Object.keys(S.mix);K.lookOrder=J.groups.concat(['Diğer']);
+  K.col={};K.mixOrder.forEach((g,i)=>K.col[g]=KCOL[i%KCOL.length]);J.groups.concat(['Diğer']).forEach((g,i)=>K.col['L:'+g]=KCOL[i%KCOL.length]);
+  if(!K.sel)K.sel=J.companies[0].k;
+  $('ksrc').innerHTML=`<p><b>Ağırlık:</b> Fon büyüklüğü (TEFAS). Büyük fonlar sonucu belirler; sektörde paranın büyük kısmı altın ve para piyasası fonlarında olduğu için şirketlerin sonuçları da en çok bu fonlara bağlıdır.</p>
+   <p><b>Para hangi fonlarda:</b> Şirketin fonları kategoriye göre toplanır (kategoriler Para nereye gidiyor? sekmesindekiyle aynı).</p>
+   <p><b>Gerçekte hangi varlıklarda:</b> Her fonun TEFAS'taki portföy dağılımı fon büyüklüğüyle ağırlıklandırılır. Fon sepetlerinin ve değişken fonların içindeki başka fonlar "Diğer fonlar" olarak görünür. Dağılım tarihi: ${dt(J.allocDate)}.</p>
+   <p><b>Performans:</b> Her gün şirketin fonlarının getirileri, bir önceki günkü fon büyüklükleriyle ağırlıklandırılır (varlık ağırlıklı endeks). Yani "şirkette duran paranın ortalama getirisi". Oranlar Fonlar sekmesiyle aynı formüllerle hesaplanır; risksiz faiz TL'de para piyasası fonlarının medyanı, dolarda %3,96. Fon gideri sonrası, vergi öncesi.</p>
+   <p><b>Kapsam:</b> OKS fonları hariç. Devlet katkısı fonları toplamlara girmez, ayrı gösterilir. Pay bölünmesi günleri atlanır. Veri: ${dt(J.from)} – ${dt(J.dataDate)}.</p>`;
+  return J}
+const kW=c=>st.ccy==='usd'?c.wu:c.w;
+const kRf=y=>st.ccy==='usd'?(st.rfUser!=null?st.rfUser:USDRF):rfFor(+y);
+function kShareAgo(c,months){const S=K.S,m=c.m,ms=S.m;if(m.length<=months)return null;const mo=m[m.length-1-months][0],sm=ms.find(x=>x[0]===mo);return sm&&sm[1]?m[m.length-1-months][1]/sm[1]:null}
+function kRender(){
+  const J=K.J;if(!J)return;
+  for(const b of $('kwin').children)b.setAttribute('aria-pressed',b.dataset.v===K.win);
+  for(const b of $('kccy').children)b.setAttribute('aria-pressed',b.dataset.v===st.ccy);
+  const y=K.win,rf=kRf(y),S=K.S;
+  const rows=J.companies.map(c=>{const w=kW(c)[y];const ago=kShareAgo(c,12);
+    return{c,aum:c.aum,pay:c.pay,dpay:ago!=null&&c.k!=='Sektör'?c.pay-ago:null,n:c.n,cagr:w?w.cagr:null,sh:w?(w.mu-rf)/w.sd:null,so:w?(w.mu-rf)/w.dd:null,ca:w&&w.mdd<0?w.cagr/-w.mdd:null,mdd:w?w.mdd:null,dk:c.dk&&c.dk.aum||0}});
+  const co=rows.filter(r=>r.c.k!=='Sektör').sort((a,b)=>K.dir*((a[K.sort]??-1e18)-(b[K.sort]??-1e18))),sec=rows.find(r=>r.c.k==='Sektör');
+  $('ksum').innerHTML=`<div><b>${TL(S.aum)} ₺</b> <span>sektör toplamı (devlet katkısı ve OKS hariç) · ${co.length} şirket · ${S.n} fon</span></div><div><span>Devlet katkısı fonları ayrıca</span> <b style="font-size:20px">${TL(S.dk.aum)} ₺</b></div><div><span>Veri</span> <b style="font-size:20px">${dt(J.dataDate)}</b></div>`;
+  const H=[['ad','Şirket'],['aum','Fon büyüklüğü'],['pay','Sektör payı'],['dpay','Pay değişimi (1 yıl)'],['n','Fon'],['cagr','Yıllık bileşik'],['sh','Sharpe'],['so','Sortino'],['ca','Calmar'],['mdd','Maks. düşüş'],['dk','Devlet katkısı']];
+  $('khead').innerHTML=H.map(([k,t])=>`<th data-k="${k}"${k===K.sort?` aria-sort="${K.dir<0?'descending':'ascending'}"`:''}>${t}${k==='cagr'?` <span class="hint">${y} yıl${st.ccy==='usd'?', $':''}</span>`:''}</th>`).join('');
+  const best=k=>Math.max(...co.map(r=>r[k]??-1e18));const B={cagr:best('cagr'),sh:best('sh'),so:best('so'),ca:best('ca'),mdd:best('mdd')};
+  const cell=(r,k,f)=>{const v=r[k];if(v==null)return'<td class="hint">–</td>';return`<td${r.c.k!=='Sektör'&&Math.abs(v-B[k])<1e-12?' class="best"':''}>${f(v)}</td>`};
+  const row=r=>`<tr data-k="${esc(r.c.k)}" class="${r.c.k==='Sektör'?'top':''}${K.sel===r.c.k?' sel':''}"><td class="f"><b>${esc(r.c.ad)}</b></td><td>${TL(r.aum)} ₺</td><td>${pct(r.pay)}</td>
+    <td class="${r.dpay<0?'neg':r.dpay>0?'pos':''}">${r.dpay==null?'–':(r.dpay>0?'+':'')+num(r.dpay*100,2)+' puan'}</td><td>${r.n}</td>
+    ${cell(r,'cagr',v=>pct(v))}${cell(r,'sh',v=>num(v))}${cell(r,'so',v=>num(v))}${cell(r,'ca',v=>num(v))}${cell(r,'mdd',v=>`<span class="neg">${pct(v)}</span>`)}<td>${r.dk?TL(r.dk)+' ₺':'–'}</td></tr>`;
+  $('krows').innerHTML=co.map(row).join('')+row(sec);
+  kDetail()}
+function kStack(parts,key){const tot=parts.reduce((a,p)=>a+p[1],0)||1;
+  return`<div style="display:flex;height:22px;border-radius:6px;overflow:hidden;background:#0f3157">${parts.filter(p=>p[1]>0).map(([g,v])=>`<i title="${esc(g)}: ${pct(v/tot)}" style="flex:${v/tot} 0 0;background:${K.col[key+g]||'#888'}"></i>`).join('')}</div>`}
+function kCompare(a,b,order,key,label){
+  const ta=Object.values(a).reduce((x,y)=>x+y,0)||1,tb=Object.values(b).reduce((x,y)=>x+y,0)||1;
+  const gs=order.filter(g=>(a[g]||0)>0||(b[g]||0)>0);
+  return`<div class="kbars"><div class="kb"><span>${esc(label)}</span>${kStack(gs.map(g=>[g,a[g]||0]),key)}</div><div class="kb"><span>Sektör</span>${kStack(gs.map(g=>[g,b[g]||0]),key)}</div></div>
+  <div class="scroll"><table><thead><tr><th>Grup</th><th>${esc(label)}</th><th>Sektör</th><th>Fark</th></tr></thead><tbody>${gs.map(g=>{const x=(a[g]||0)/ta,z=(b[g]||0)/tb,d=x-z;
+    return`<tr><td class="f"><i class="dot" style="background:${K.col[key+g]}"></i>${esc(g)}</td><td><b>${pct(x)}</b></td><td>${pct(z)}</td><td class="${d>0.0005?'pos':d<-0.0005?'neg':''}">${(d>0?'+':'')+num(d*100,1)} puan</td></tr>`}).join('')}</tbody></table></div>`}
+async function kDetail(){
+  const J=K.J,c=J.companies.find(x=>x.k===K.sel),S=K.S;if(!c){$('kdet').hidden=true;return}
+  $('kdet').hidden=false;$('kname').textContent=c.ad;
+  const y=K.win,rf=kRf(y),w=kW(c)[y],ws=kW(S)[y],dk=c.dk&&c.dk.w&&c.dk.w[y];
+  const tile=(t,m,sub)=>m?`<div class="tile"><h3>${t}</h3><div class="big3"><div><span>Yıllık bileşik</span><b>${pct(m.cagr)}</b></div><div><span>Sharpe</span><b>${num((m.mu-rf)/m.sd)}</b></div><div><span>Maks. düşüş</span><b class="neg">${pct(m.mdd)}</b></div></div><div class="sm">${sub}</div></div>`:`<div class="tile na"><h3>${t}</h3><div class="sm">Bu dönem için veri yok.</div></div>`;
+  $('ktiles').innerHTML=(c.k!=='Sektör'?tile(`${c.ad} · ${y} yıl`,w,`Fon büyüklüğü ${TL(c.aum)} ₺ · sektör payı ${pct(c.pay)} · ${c.n} fon · ${st.ccy==='usd'?'dolar bazında':'TL bazında'}`):'')+
+    tile(`Sektör · ${y} yıl`,ws,`Fon büyüklüğü ${TL(S.aum)} ₺ · ${S.n} fon`)+
+    (c.dk&&c.dk.aum?`<div class="tile"><h3>Devlet katkısı fonları${c.k!=='Sektör'?'':' (sektör)'}</h3><div class="big3"><div><span>Büyüklük</span><b>${TL(c.dk.aum)} ₺</b></div><div><span>Yıllık bileşik</span><b>${dk?pct(dk.cagr):'–'}</b></div><div><span>Fon</span><b>${c.dk.n}</b></div></div><div class="sm">Toplamlara katılmaz · getiri TL bazında</div></div>`:'');
+  $('kmix').innerHTML=kCompare(c.mix,S.mix,K.mixOrder,'',c.ad);
+  $('klookh').textContent=`TEFAS portföy dağılımı, ${dt(J.allocDate)} · paranın %${num(c.lookCover*100,0)}'i için dağılım var`;
+  $('klook').innerHTML=kCompare(c.look,S.look,K.lookOrder,'L:',c.ad);
+  // yıllar
+  const ys=c.m.filter((x,i,a)=>x[0].endsWith('-12')||i===a.length-1).filter(x=>x[0]>='2021-12');
+  $('kyears').innerHTML=`<div class="kyears">${ys.map(x=>`<div class="ky"><span>${x[0].endsWith('-12')?x[0].slice(0,4):dt(J.dataDate)}</span>${kStack(K.mixOrder.map(g=>[g,x[2][g]||0]),'')}<em>${TL(x[1])} ₺</em></div>`).join('')}</div>
+    <div class="leg">${K.mixOrder.filter(g=>c.mix[g]).map(g=>`<span><i style="background:${K.col[g]}"></i>${esc(g)}</span>`).join('')}</div>`;
+  // sektör payı
+  const sm=Object.fromEntries(S.m.map(x=>[x[0],x[1]]));const sh=c.m.filter(x=>sm[x[0]]).map(x=>[x[0]+'-15',x[1]/sm[x[0]]*100]);
+  $('kshareh').textContent=c.k==='Sektör'?'· bir şirket seç':`· ${c.ad}, aylık, %`;
+  if(c.k!=='Sektör'&&sh.length>1)lineChart($('kshare'),[{d:sh.map(x=>x[0]),v:sh.map(x=>x[1]),c:'#8fd3ff',w:2.5}],sh[0][0],sh[sh.length-1][0],'ks');else $('kshare').innerHTML='';
+  // performans (aylık endeks, seçili dönem)
+  let M=null;if(st.ccy==='usd'){try{M=await getM()}catch(e){}}
+  const ser=x=>{let L=x.m.filter(z=>z[3]>0).map(z=>[z[0],z[3]]);
+    if(M){const u=toS(M.usd);L=L.map(([mo,v])=>{const j=lastIdx(u.d,mo+'-31');return[mo,j>=0?v/u.p[j]:null]}).filter(z=>z[1])}
+    const from=yearsBack(J.dataDate,+y).slice(0,7);L=L.filter(z=>z[0]>=from);if(!L.length)return null;const b=L[0][1];return{d:L.map(z=>z[0]+'-15'),v:L.map(z=>z[1]/b*100)}};
+  const a=c.k!=='Sektör'?ser(c):null,b=ser(S),lines=[];if(b)lines.push({...b,c:'#a9c1da',w:2});if(a)lines.push({...a,c:'#ffffff',w:3});
+  $('kperfh').textContent=`· ${y} yıl, aylık, başlangıç = 100, ${st.ccy==='usd'?'dolar':'TL'} bazında`;
+  if(lines.length)lineChart($('kperf'),lines,lines[0].d[0],lines[0].d[lines[0].d.length-1],'kp');
+  $('kleg').innerHTML=(a?`<span><i style="background:#fff;height:3px"></i>${esc(c.ad)} ${num(a.v[a.v.length-1],0)}</span>`:'')+(b?`<span><i style="background:#a9c1da"></i>Sektör ${num(b.v[b.v.length-1],0)}</span>`:'')}
+async function kRun(){try{await kLoad()}catch(e){$('krows').innerHTML='<tr><td class="empty">Şirket verisi henüz hazır değil.</td></tr>';return}kRender()}
+$('kwin').onclick=e=>{const b=e.target.closest('button');if(!b)return;K.win=b.dataset.v;store.set('kwin',K.win);kRender()};
+$('kccy').onclick=e=>{const b=e.target.closest('button');if(b)setCcy(b.dataset.v)};
+$('khead').onclick=e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.k;if(k==='ad')return;if(K.sort===k)K.dir*=-1;else{K.sort=k;K.dir=-1}kRender()};
+$('krows').onclick=e=>{const tr=e.target.closest('tr[data-k]');if(!tr)return;K.sel=tr.dataset.k;kRender();$('kdet').scrollIntoView({behavior:'smooth',block:'start'})};
 
 function start(d){D=d;
   $('meta').textContent=`Fiyat tarihi: ${dt(d.dataDate)} · Hesaplama: ${d.updated.replace('T',' ').slice(0,16)} UTC · ${d.funds.length} emeklilik fonu · Kaynak: ${d.source}`;
